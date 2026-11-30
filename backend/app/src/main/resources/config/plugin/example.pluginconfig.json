@@ -4,7 +4,7 @@
         "title": "PIV Adapter (Autodeployed)",
         "pluginDefinitionKey": "piv-adapter",
         "properties": {
-            "pivAdapterBaseUrl": "http://localhost:8888/esuite/pivadapter"
+            "pivAdapterBaseUrl": "http://localhost:8888/pivadapter/v1/"
         }
     }
 ]

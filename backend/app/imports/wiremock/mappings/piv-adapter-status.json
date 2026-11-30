@@ -2,7 +2,7 @@
   "name": "PIV Adapter - GET /v1/status",
   "request": {
     "method": "GET",
-    "urlPath": "/esuite/pivadapter/v1/status"
+    "urlPath": "/pivadapter/v1/status"
   },
   "response": {
     "status": 200,
