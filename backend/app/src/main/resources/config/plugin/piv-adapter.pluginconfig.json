@@ -1,0 +1,12 @@
+[
+  {
+    "id": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
+    "title": "PIV Adapter (Autodeployed)",
+    "pluginDefinitionKey": "piv-adapter",
+    "properties": {
+      "baseUrl": "http://localhost:8888/pivadapter/v1/",
+      "mTlsSslContextConfiguration": "63b44b21-9bd2-42f2-a11e-a4f68837e076",
+      "authenticationEnabled": "true"
+    }
+  }
+]

@@ -17,14 +17,10 @@
 package com.ritense.valtimoplugins.pivadapter.client
 
 import com.ritense.valtimo.contract.annotation.SkipComponentScan
-import com.ritense.valtimoplugins.pivadapter.client.apis.BinnenVerhuisApi
-import com.ritense.valtimoplugins.pivadapter.client.apis.BuitenVerhuisApi
-import com.ritense.valtimoplugins.pivadapter.client.apis.StatusApi
-import com.ritense.valtimoplugins.pivadapter.client.apis.UittrekselApi
-import com.ritense.valtimoplugins.pivadapter.client.models.BinnengemeentelijkeVerhuisAanvraag
-import com.ritense.valtimoplugins.pivadapter.client.models.BuitengemeentelijkeVerhuisAanvraag
-import com.ritense.valtimoplugins.pivadapter.client.models.Status
-import com.ritense.valtimoplugins.pivadapter.client.models.Uittrekselaanvraag
+import com.rotterdam.pivadapter.apis.StatusApi
+import com.rotterdam.pivadapter.apis.UittrekselApi
+import com.rotterdam.pivadapter.models.Status
+import com.rotterdam.pivadapter.models.Uittrekselaanvraag
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter
 import org.springframework.stereotype.Service
 import org.springframework.web.client.RestClient
@@ -42,22 +38,6 @@ class PivAdapterService {
         baseUrl: String,
         aanvraag: Uittrekselaanvraag,
     ) = UittrekselApi(restClientFor(baseUrl)).uittrekselAanvraag(aanvraag)
-
-    /**
-     * Reports a move within the same municipality. Corresponds to POST /v1/binnenVerhuisAanvraag.
-     */
-    fun binnenVerhuisAanvraag(
-        baseUrl: String,
-        aanvraag: BinnengemeentelijkeVerhuisAanvraag,
-    ) = BinnenVerhuisApi(restClientFor(baseUrl)).binnenVerhuisAanvraag(aanvraag)
-
-    /**
-     * Reports a move to another municipality. Corresponds to POST /v1/buitenVerhuisAanvraag.
-     */
-    fun buitenVerhuisAanvraag(
-        baseUrl: String,
-        aanvraag: BuitengemeentelijkeVerhuisAanvraag,
-    ) = BuitenVerhuisApi(restClientFor(baseUrl)).buitenVerhuisAanvraag(aanvraag)
 
     /**
      * Checks whether the endpoint is reachable. Corresponds to GET /v1/status.

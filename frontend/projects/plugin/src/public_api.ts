@@ -21,5 +21,5 @@
 export * from "./lib/plugins/piv-adapter-plugin/models";
 export * from "./lib/plugins/piv-adapter-plugin/piv-adapter-plugin-module";
 export * from "./lib/plugins/piv-adapter-plugin/piv-adapter-plugin.specification";
-export * from "./lib/plugins/piv-adapter-plugin/components/piv-adapter-plugin-configuration/piv-adapter-plugin-configuration.component";
-export * from "./lib/plugins/piv-adapter-plugin/components/piv-uittreksel-aanvraag-configuration/piv-uittreksel-aanvraag-configuration.component";
+export * from "./lib/plugins/piv-adapter-plugin/components/configuration/configuration.component";
+export * from "./lib/plugins/piv-adapter-plugin/components/piv-uittreksel-aanvraag/piv-adapter-aanvraag.component";

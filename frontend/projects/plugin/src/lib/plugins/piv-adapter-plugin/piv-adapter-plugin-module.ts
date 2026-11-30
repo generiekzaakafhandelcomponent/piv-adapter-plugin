@@ -23,11 +23,11 @@ import {
   MultiInputFormModule,
   SelectModule,
 } from "@valtimo/components";
-import {PivAdapterPluginConfigurationComponent} from "./components/piv-adapter-plugin-configuration/piv-adapter-plugin-configuration.component";
-import {PivUittrekselAanvraagConfigurationComponent} from "./components/piv-uittreksel-aanvraag-configuration/piv-uittreksel-aanvraag-configuration.component";
+import {ConfigurationComponent} from "./components/configuration/configuration.component";
+import {PivAdapterAanvraagComponent} from "./components/piv-uittreksel-aanvraag/piv-adapter-aanvraag.component";
 
 @NgModule({
-  declarations: [PivAdapterPluginConfigurationComponent, PivUittrekselAanvraagConfigurationComponent],
+  declarations: [ConfigurationComponent, PivAdapterAanvraagComponent],
   imports: [
     CommonModule,
     PluginTranslatePipeModule,
@@ -36,7 +36,7 @@ import {PivUittrekselAanvraagConfigurationComponent} from "./components/piv-uitt
     MultiInputFormModule,
     SelectModule,
   ],
-  exports: [PivAdapterPluginConfigurationComponent, PivUittrekselAanvraagConfigurationComponent],
+  exports: [ConfigurationComponent, PivAdapterAanvraagComponent],
 })
 export class PivAdapterPluginModule {
 }

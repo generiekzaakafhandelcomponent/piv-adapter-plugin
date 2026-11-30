@@ -17,7 +17,9 @@
 import {FunctionConfigurationData, PluginConfigurationData} from "@valtimo/plugin";
 
 interface PivAdapterPluginConfig extends PluginConfigurationData {
-  pivAdapterBaseUrl: string;
+  baseUrl: string;
+  authenticationEnabled: string;
+  mTlsSslContextConfiguration: string;
 }
 
 /**

@@ -16,27 +16,26 @@
 
 package com.ritense.valtimoplugins.pivadapter.plugin
 
+import com.fasterxml.jackson.annotation.JsonInclude
+import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
 import com.ritense.plugin.annotation.PluginProperty
 import com.ritense.processlink.domain.ActivityTypeWithEventName.SERVICE_TASK_START
+import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
 import com.ritense.valtimoplugins.pivadapter.client.PivAdapterService
-import com.ritense.valtimoplugins.pivadapter.client.models.Adresgegevens
-import com.ritense.valtimoplugins.pivadapter.client.models.BinnenVerhuisaanvraagGegevens
-import com.ritense.valtimoplugins.pivadapter.client.models.BinnengemeentelijkeVerhuisAanvraag
-import com.ritense.valtimoplugins.pivadapter.client.models.BuitenVerhuisaanvraagGegevens
-import com.ritense.valtimoplugins.pivadapter.client.models.BuitengemeentelijkeMeeverhuizer
-import com.ritense.valtimoplugins.pivadapter.client.models.BuitengemeentelijkeVerhuisAanvraag
-import com.ritense.valtimoplugins.pivadapter.client.models.Contactgegevens
-import com.ritense.valtimoplugins.pivadapter.client.models.FunctieAdres
-import com.ritense.valtimoplugins.pivadapter.client.models.HuidigeAdresgegevens
-import com.ritense.valtimoplugins.pivadapter.client.models.Huisaanduiding
-import com.ritense.valtimoplugins.pivadapter.client.models.Uittrekselaanvraag
-import com.ritense.valtimoplugins.pivadapter.client.models.UittrekselaanvraagGegeven
-import com.ritense.valtimoplugins.pivadapter.client.models.ZaakGegevens
+import com.ritense.valtimoplugins.pivadapter.service.EsbClient
+import com.rotterdam.pivadapter.models.Contactgegevens
+import com.rotterdam.pivadapter.models.FunctieAdres
+import com.rotterdam.pivadapter.models.Huisaanduiding
+import com.rotterdam.pivadapter.models.Uittrekselaanvraag
+import com.rotterdam.pivadapter.models.UittrekselaanvraagGegeven
+import com.rotterdam.pivadapter.models.ZaakGegevens
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import org.springframework.web.client.RestClient
+import java.net.URI
 import java.time.LocalDate
 
 private val logger = KotlinLogging.logger {}
@@ -44,25 +43,32 @@ private val logger = KotlinLogging.logger {}
 private const val DEFAULT_STATUS_PROCESS_VARIABLE = "pivAdapterStatus"
 
 /**
- * Plugin exposing the PIV Adapter API, which is used to send requests for uittreksels,
- * a binnengemeentelijke verhuizing or a buitengemeentelijke verhuizing to PIV.
+ * Plugin exposing the PIV Adapter API, which is used to send requests for uittreksels to PIV.
  * Note that the key in the @Plugin annotation must be unique, and
  * should be equal to the pluginId in the plugin's frontend configuration.
  */
 @Plugin(
     key = "piv-adapter",
     title = "PIV Adapter Plugin",
-    description = "Stuurt verzoeken om uittreksels of een verhuizing naar PIV.",
+    description = "Stuurt verzoeken om uittreksels naar PIV.",
 )
 open class PivAdapterPlugin(
     private val pivAdapterService: PivAdapterService,
-) {
+    private val esbClient: EsbClient,
+    private val objectMapper: ObjectMapper,
+    ) {
     /**
      * Base URL of the PIV Adapter API, including the servlet path of the specification,
      * for example https://piv.example.nl/esuite/pivadapter
      */
-    @PluginProperty(key = "pivAdapterBaseUrl", secret = false)
-    lateinit var pivAdapterBaseUrl: String
+    @PluginProperty(key = "baseUrl", secret = false, required = true)
+    internal lateinit var baseUrl: URI
+
+    @PluginProperty(key = "mTlsSslContextConfiguration", secret = false, required = true)
+    private lateinit var mTlsSslContextConfiguration: MTlsSslContext
+
+    @PluginProperty(key = "authenticationEnabled", secret = false, required = true)
+    internal var authenticationEnabled: String = "true"
 
     /**
      * Requests one or more uittreksels at PIV. Maps to POST /v1/uittrekselAanvraag.
@@ -85,150 +91,11 @@ open class PivAdapterPlugin(
         logger.debug { "Sending uittrekselAanvraag for zaak $zaakId with ${aanvraaggegevens.size} uittreksel(s)" }
 
         pivAdapterService.uittrekselAanvraag(
-            baseUrl = pivAdapterBaseUrl,
+            baseUrl = baseUrl.toString(),
             aanvraag =
                 Uittrekselaanvraag(
                     zaakgegevens = zaakGegevens(zaakId, datumAanvraag),
                     aanvraaggegevens = aanvraaggegevens,
-                    contactgegevens =
-                        contactgegevens(
-                            emailadres,
-                            telefoonnummerPrive,
-                            telefoonnummerWerk,
-                            telefoonnummerMobiel,
-                        ),
-                ),
-        )
-    }
-
-    /**
-     * Reports a move within the same municipality. Maps to POST /v1/binnenVerhuisAanvraag.
-     */
-    @PluginAction(
-        key = "piv-binnen-verhuis-aanvraag",
-        title = "Binnengemeentelijke verhuizing doorgeven",
-        description = "Stuurt een verzoek om een binnengemeentelijke verhuizing naar PIV.",
-        activityTypes = [SERVICE_TASK_START],
-    )
-    open fun binnenVerhuisAanvraag(
-        @PluginActionProperty zaakId: String,
-        @PluginActionProperty datumAanvraag: LocalDate,
-        @PluginActionProperty burgerservicenummerAanvrager: String,
-        @PluginActionProperty verhuisdatum: LocalDate,
-        @PluginActionProperty indicatieInwonend: Boolean,
-        @PluginActionProperty postcode: String,
-        @PluginActionProperty huisnummer: Int,
-        @PluginActionProperty huisletter: String?,
-        @PluginActionProperty huisaanduiding: Huisaanduiding?,
-        @PluginActionProperty huistoevoeging: String?,
-        @PluginActionProperty functieAdres: FunctieAdres?,
-        @PluginActionProperty meeverhuizerBsns: List<String>?,
-        @PluginActionProperty emailadres: String,
-        @PluginActionProperty telefoonnummerPrive: String,
-        @PluginActionProperty telefoonnummerWerk: String?,
-        @PluginActionProperty telefoonnummerMobiel: String?,
-    ) {
-        logger.debug { "Sending binnenVerhuisAanvraag for zaak $zaakId" }
-
-        pivAdapterService.binnenVerhuisAanvraag(
-            baseUrl = pivAdapterBaseUrl,
-            aanvraag =
-                BinnengemeentelijkeVerhuisAanvraag(
-                    zaakgegevens = zaakGegevens(zaakId, datumAanvraag),
-                    aanvraaggegevens =
-                        BinnenVerhuisaanvraagGegevens(
-                            burgerservicenummerAanvrager = burgerservicenummerAanvrager,
-                            verhuisdatum = verhuisdatum,
-                            indicatieInwonend = indicatieInwonend,
-                            adresgegevens =
-                                adresgegevens(
-                                    postcode,
-                                    huisnummer,
-                                    huisletter,
-                                    huisaanduiding,
-                                    huistoevoeging,
-                                    functieAdres,
-                                ),
-                            meeverhuizerBsns = meeverhuizerBsns,
-                        ),
-                    contactgegevens =
-                        contactgegevens(
-                            emailadres,
-                            telefoonnummerPrive,
-                            telefoonnummerWerk,
-                            telefoonnummerMobiel,
-                        ),
-                ),
-        )
-    }
-
-    /**
-     * Reports a move to another municipality. Maps to POST /v1/buitenVerhuisAanvraag.
-     */
-    @PluginAction(
-        key = "piv-buiten-verhuis-aanvraag",
-        title = "Buitengemeentelijke verhuizing doorgeven",
-        description = "Stuurt een verzoek om een buitengemeentelijke verhuizing naar PIV.",
-        activityTypes = [SERVICE_TASK_START],
-    )
-    open fun buitenVerhuisAanvraag(
-        @PluginActionProperty zaakId: String,
-        @PluginActionProperty datumAanvraag: LocalDate,
-        @PluginActionProperty burgerservicenummerAanvrager: String,
-        @PluginActionProperty gemeentecodeAanvrager: String,
-        @PluginActionProperty verhuisdatum: LocalDate,
-        @PluginActionProperty indicatieInwonend: Boolean,
-        @PluginActionProperty huidigeStraatnaam: String,
-        @PluginActionProperty huidigePostcode: String,
-        @PluginActionProperty huidigeHuisnummer: Int,
-        @PluginActionProperty huidigeHuisletter: String?,
-        @PluginActionProperty huidigeHuisaanduiding: Huisaanduiding?,
-        @PluginActionProperty huidigeHuistoevoeging: String?,
-        @PluginActionProperty postcode: String,
-        @PluginActionProperty huisnummer: Int,
-        @PluginActionProperty huisletter: String?,
-        @PluginActionProperty huisaanduiding: Huisaanduiding?,
-        @PluginActionProperty huistoevoeging: String?,
-        @PluginActionProperty functieAdres: FunctieAdres?,
-        @PluginActionProperty buitengemeentelijkeMeeverhuizers: List<BuitengemeentelijkeMeeverhuizer>?,
-        @PluginActionProperty emailadres: String,
-        @PluginActionProperty telefoonnummerPrive: String,
-        @PluginActionProperty telefoonnummerWerk: String?,
-        @PluginActionProperty telefoonnummerMobiel: String?,
-    ) {
-        logger.debug { "Sending buitenVerhuisAanvraag for zaak $zaakId" }
-
-        pivAdapterService.buitenVerhuisAanvraag(
-            baseUrl = pivAdapterBaseUrl,
-            aanvraag =
-                BuitengemeentelijkeVerhuisAanvraag(
-                    zaakgegevens = zaakGegevens(zaakId, datumAanvraag),
-                    aanvraaggegevens =
-                        BuitenVerhuisaanvraagGegevens(
-                            burgerservicenummerAanvrager = burgerservicenummerAanvrager,
-                            gemeentecodeAanvrager = gemeentecodeAanvrager,
-                            verhuisdatum = verhuisdatum,
-                            indicatieInwonend = indicatieInwonend,
-                            huidigeAdresgegevens =
-                                HuidigeAdresgegevens(
-                                    straatnaam = huidigeStraatnaam,
-                                    postcode = huidigePostcode,
-                                    huisnummer = huidigeHuisnummer,
-                                    huisletter = huidigeHuisletter,
-                                    huisaanduiding = huidigeHuisaanduiding,
-                                    huistoevoeging = huidigeHuistoevoeging,
-                                ),
-                            adresgegevens =
-                                adresgegevens(
-                                    postcode,
-                                    huisnummer,
-                                    huisletter,
-                                    huisaanduiding,
-                                    huistoevoeging,
-                                    functieAdres,
-                                ),
-                            buitengemeentelijkeMeeverhuizers = buitengemeentelijkeMeeverhuizers,
-                        ),
                     contactgegevens =
                         contactgegevens(
                             emailadres,
@@ -254,7 +121,7 @@ open class PivAdapterPlugin(
         execution: DelegateExecution,
         @PluginActionProperty resultProcessVariable: String?,
     ) {
-        val status = pivAdapterService.status(baseUrl = pivAdapterBaseUrl)
+        val status = pivAdapterService.status(baseUrl = baseUrl.toString())
         logger.debug { "PIV Adapter status: application ${status.application}, version ${status.version}" }
 
         execution.setVariable(
@@ -286,19 +153,15 @@ open class PivAdapterPlugin(
         telefoonnummerMobiel = telefoonnummerMobiel,
     )
 
-    private fun adresgegevens(
-        postcode: String,
-        huisnummer: Int,
-        huisletter: String?,
-        huisaanduiding: Huisaanduiding?,
-        huistoevoeging: String?,
-        functieAdres: FunctieAdres?,
-    ) = Adresgegevens(
-        postcode = postcode,
-        huisnummer = huisnummer,
-        huisletter = huisletter,
-        huisaanduiding = huisaanduiding,
-        huistoevoeging = huistoevoeging,
-        functieAdres = functieAdres,
-    )
+    private fun objectMapperWithNonAbsentInclusion(objectMapper: ObjectMapper): ObjectMapper =
+        objectMapper.copy().setDefaultPropertyInclusion(JsonInclude.Include.NON_ABSENT)
+
+    private fun restClient(): RestClient =
+        esbClient.createRestClient(
+            objectMapper = objectMapperWithNonAbsentInclusion(objectMapper),
+            baseUrl = baseUrl.toString(),
+            authenticationEnabled = authenticationEnabled.toBoolean(),
+            mTlsSslContext = mTlsSslContextConfiguration,
+        )
+
 }

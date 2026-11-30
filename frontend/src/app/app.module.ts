@@ -97,7 +97,7 @@ import {TeamsModule} from "@valtimo/teams";
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {environment} from "../environments/environment";
 import {registerDocumentenApiFormioUploadComponent, ZgwModule} from "@valtimo/zgw";
-
+import {MtlsSslcontextPluginModule, mTlsSslcontextPluginSpecification} from '@valtimo-plugins/mtls-sslcontext';
 import {PivAdapterPluginModule, pivAdapterPluginSpecification,} from "@valtimo-plugins/piv-adapter-plugin";
 
 export function tabsFactory() {
@@ -144,6 +144,7 @@ export function tabsFactory() {
     MenuModule,
     MigrationModule,
     MilestoneModule,
+    MtlsSslcontextPluginModule,
     NotificatiesApiPluginModule,
     ObjectenApiPluginModule,
     ObjectManagementModule,
@@ -184,6 +185,7 @@ export function tabsFactory() {
         besluitenApiPluginSpecification,
         catalogiApiPluginSpecification,
         documentenApiPluginSpecification,
+        mTlsSslcontextPluginSpecification,
         notificatiesApiPluginSpecification,
         objectTokenAuthenticationPluginSpecification,
         objectenApiPluginSpecification,

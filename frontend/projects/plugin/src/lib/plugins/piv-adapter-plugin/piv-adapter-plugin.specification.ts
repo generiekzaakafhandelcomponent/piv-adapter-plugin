@@ -15,26 +15,27 @@
  */
 
 import {PluginSpecification} from "@valtimo/plugin";
-import {PivAdapterPluginConfigurationComponent} from "./components/piv-adapter-plugin-configuration/piv-adapter-plugin-configuration.component";
-import {PivUittrekselAanvraagConfigurationComponent} from "./components/piv-uittreksel-aanvraag-configuration/piv-uittreksel-aanvraag-configuration.component";
+import {ConfigurationComponent} from "./components/configuration/configuration.component";
+import {PivAdapterAanvraagComponent} from "./components/piv-uittreksel-aanvraag/piv-adapter-aanvraag.component";
 import {PIV_ADAPTER_PLUGIN_LOGO_BASE64} from "./assets";
 
 const pivAdapterPluginSpecification: PluginSpecification = {
   pluginId: "piv-adapter",
-  pluginConfigurationComponent: PivAdapterPluginConfigurationComponent,
+  pluginConfigurationComponent: ConfigurationComponent,
   pluginLogoBase64: PIV_ADAPTER_PLUGIN_LOGO_BASE64,
   functionConfigurationComponents: {
-    "piv-uittreksel-aanvraag": PivUittrekselAanvraagConfigurationComponent,
+    "piv-uittreksel-aanvraag": PivAdapterAanvraagComponent,
   },
   pluginTranslations: {
     nl: {
       title: "PIV Adapter Plugin",
-      description: "Stuurt verzoeken om uittreksels of een verhuizing naar PIV.",
+      description: "Stuurt verzoeken om uittreksels naar PIV.",
       configurationTitle: "Configuratienaam",
-      pivAdapterBaseUrl: "PIV Adapter basis-URL",
+      baseUrl: "PIV Adapter basis-URL",
+      authenticationEnabled: "Authenticatie ingeschakeld",
+      authenticationEnabledJa: "Ja",
+      authenticationEnabledNee: "Nee",
       "piv-uittreksel-aanvraag": "Uittreksel aanvragen",
-      "piv-binnen-verhuis-aanvraag": "Binnengemeentelijke verhuizing doorgeven",
-      "piv-buiten-verhuis-aanvraag": "Buitengemeentelijke verhuizing doorgeven",
       "piv-status": "PIV Adapter status opvragen",
       uittrekselAanvraagDescription:
         "Stuurt een verzoek om 1 of meer uittreksels aan te vragen naar PIV. Tekstvelden mogen ook een waarde-expressie bevatten, bijvoorbeeld doc:/aanvrager/bsn of pv:zaakId.",
@@ -59,12 +60,13 @@ const pivAdapterPluginSpecification: PluginSpecification = {
     },
     en: {
       title: "PIV Adapter Plugin",
-      description: "Sends requests for uittreksels or a change of address to PIV.",
+      description: "Sends requests for uittreksels to PIV.",
       configurationTitle: "Configuration Name",
-      pivAdapterBaseUrl: "PIV Adapter base URL",
+      baseUrl: "PIV Adapter base URL",
+      authenticationEnabled: "Authentication enabled",
+      authenticationEnabledJa: "Yes",
+      authenticationEnabledNee: "No",
       "piv-uittreksel-aanvraag": "Request uittreksel",
-      "piv-binnen-verhuis-aanvraag": "Report move within municipality",
-      "piv-buiten-verhuis-aanvraag": "Report move to another municipality",
       "piv-status": "Request PIV Adapter status",
       uittrekselAanvraagDescription:
         "Sends a request for one or more uittreksels to PIV. Text fields may also contain a value expression, for example doc:/aanvrager/bsn or pv:zaakId.",

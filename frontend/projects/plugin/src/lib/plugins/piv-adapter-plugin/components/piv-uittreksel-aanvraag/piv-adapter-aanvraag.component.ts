@@ -31,9 +31,9 @@ import {
 @Component({
   standalone: false,
   selector: "valtimo-piv-uittreksel-aanvraag-configuration",
-  templateUrl: "./piv-uittreksel-aanvraag-configuration.component.html",
+  templateUrl: "./piv-adapter-aanvraag.component.html",
 })
-export class PivUittrekselAanvraagConfigurationComponent implements FunctionConfigurationComponent, OnInit, OnDestroy {
+export class PivAdapterAanvraagComponent implements FunctionConfigurationComponent, OnInit, OnDestroy {
   @Input() save$!: Observable<void>;
   @Input() disabled$!: Observable<boolean>;
   @Input() pluginId!: string;

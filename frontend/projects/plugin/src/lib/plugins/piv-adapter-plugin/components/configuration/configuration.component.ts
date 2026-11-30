@@ -15,16 +15,22 @@
  */
 
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from "@angular/core";
-import {PluginConfigurationComponent, PluginConfigurationData} from "@valtimo/plugin";
-import {BehaviorSubject, combineLatest, Observable, Subscription, take} from "rxjs";
+import {
+  PluginConfigurationComponent,
+  PluginConfigurationData,
+  PluginManagementService,
+  PluginTranslationService
+} from "@valtimo/plugin";
+import {BehaviorSubject, combineLatest, Observable, Subscription, take, map} from "rxjs";
 import {PivAdapterPluginConfig} from "../../models";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   standalone: false,
   selector: "valtimo-piv-adapter-plugin-configuration",
-  templateUrl: "./piv-adapter-plugin-configuration.component.html",
+  templateUrl: "./configuration.component.html",
 })
-export class PivAdapterPluginConfigurationComponent implements PluginConfigurationComponent, OnInit, OnDestroy {
+export class ConfigurationComponent implements PluginConfigurationComponent, OnInit, OnDestroy {
   @Input() save$!: Observable<void>;
   @Input() disabled$!: Observable<boolean>;
   @Input() pluginId!: string;
@@ -36,7 +42,37 @@ export class PivAdapterPluginConfigurationComponent implements PluginConfigurati
   private readonly formValue$ = new BehaviorSubject<PivAdapterPluginConfig | null>(null);
   private readonly valid$ = new BehaviorSubject<boolean>(false);
 
+  authenticationEnabledItems$!: Observable<Array<{ id: string; text: string }>>;
+
+  readonly mTlsSllContextConfigurationItems$: Observable<Array<{ id: string; text: string }>> =
+    combineLatest([
+      this.pluginManagementService.getPluginConfigurationsByCategory('mtls-sslcontext-plugin'),
+      this.translateService.stream('key'),
+    ]).pipe(
+      map(([configurations]) =>
+        configurations.map(configuration => ({
+          id: configuration.id,
+          text: `[${this.pluginTranslationService.instant('title', configuration.pluginDefinition.key)}] ${configuration.title}`,
+        }))
+      )
+    );
+
+  constructor(
+    private readonly pluginManagementService: PluginManagementService,
+    private readonly translateService: TranslateService,
+    private readonly pluginTranslationService: PluginTranslationService
+  ) {}
+
   ngOnInit(): void {
+    this.authenticationEnabledItems$ = combineLatest([
+      this.pluginTranslationService.translate("authenticationEnabledJa", this.pluginId),
+      this.pluginTranslationService.translate("authenticationEnabledNee", this.pluginId),
+    ]).pipe(
+      map(([ja, nee]) => [
+        {id: "true", text: ja},
+        {id: "false", text: nee},
+      ])
+    );
     this.openSaveSubscription();
   }
 
@@ -50,7 +86,11 @@ export class PivAdapterPluginConfigurationComponent implements PluginConfigurati
   }
 
   private handleValid(formValue: PivAdapterPluginConfig): void {
-    const valid = !!(formValue.configurationTitle && formValue.pivAdapterBaseUrl);
+    const valid = !!(
+      formValue.configurationTitle &&
+      formValue.mTlsSslContextConfiguration &&
+      formValue.baseUrl
+    );
     this.valid$.next(valid);
     this.valid.emit(valid);
   }

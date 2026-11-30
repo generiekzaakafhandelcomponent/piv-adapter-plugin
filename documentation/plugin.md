@@ -22,7 +22,7 @@ dependencies {
 ```json
 {
   "dependencies": {
-    "@valtimo-plugins/piv-adapter-plugin": "0.0.1"
+    "@valtimo-plugins/piv-adapter-plugin": "0.0.7"
   }
 }
 ```
@@ -64,14 +64,11 @@ Each action maps onto one endpoint of `piv-adapter-openapi.yaml`.
 | Action key                     | Endpoint                        | Description                                       |
 |--------------------------------|---------------------------------|---------------------------------------------------|
 | `piv-uittreksel-aanvraag`      | `POST /v1/uittrekselAanvraag`   | Requests one or more uittreksels                  |
-| `piv-binnen-verhuis-aanvraag`  | `POST /v1/binnenVerhuisAanvraag`| Reports a move within the same municipality       |
-| `piv-buiten-verhuis-aanvraag`  | `POST /v1/buitenVerhuisAanvraag`| Reports a move to another municipality            |
 | `piv-status`                   | `GET /v1/status`                | Checks whether the endpoint is reachable          |
 
 The request payloads are configured field by field, so each value can be filled from a process
-variable or the case document (`pv:` / `doc:`). Values nested inside the list properties
-(`aanvraaggegevens`, `meeverhuizerBsns`, `buitengemeentelijkeMeeverhuizers`) are static configuration
-and are not placeholder-resolved.
+variable or the case document (`pv:` / `doc:`). Values nested inside the list property
+(`aanvraaggegevens`) are static configuration and are not placeholder-resolved.
 
 `piv-status` stores the reported `application` and `version` as a map in the process variable named by
 its optional `resultProcessVariable` property, which defaults to `pivAdapterStatus`.

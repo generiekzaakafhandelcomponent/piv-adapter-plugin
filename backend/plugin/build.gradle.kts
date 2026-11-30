@@ -14,8 +14,18 @@
  * limitations under the License.
  */
 
+val camundaMockitoVersion: String by project
+val kotlinLoggingVersion: String by project
+val mockitoKotlinVersion: String by project
+val mtlsSslContextVersion: String by project
+val okhttpVersion: String by project
+
+plugins {
+    id("org.openapi.generator") version "7.28.0"
+}
+
 dockerCompose {
-    setProjectName("piv-adapter-plugin")
+    setProjectName("piv-adapter")
     isRequiredBy(project.tasks.test)
 
     tasks.test {
@@ -23,53 +33,54 @@ dockerCompose {
     }
 }
 
-val kotlinLoggingVersion: String by project
-val mockitoKotlinVersion: String by project
-val valtimoVersion: String by project
-val operatonVersion: String by project
-
-plugins {
-    id("org.openapi.generator")
-}
-
 dependencies {
-    compileOnly("com.ritense.valtimo:plugin-valtimo")
-    compileOnly("com.ritense.valtimo:process-document")
+    compileOnly("com.ritense.valtimo:core")
     compileOnly("com.ritense.valtimo:contract")
-    compileOnly("org.operaton.bpm:operaton-engine:$operatonVersion")
-    compileOnly("org.springframework.boot:spring-boot-autoconfigure")
-    compileOnly("org.springframework.boot:spring-boot-starter-web")
+    compileOnly("com.ritense.valtimo:plugin-valtimo")
+    compileOnly("com.ritense.valtimo:value-resolver")
 
-    compileOnly("io.github.oshai:kotlin-logging:$kotlinLoggingVersion")
+    implementation("com.ritense.valtimoplugins:mTLS-SSLContext:$mtlsSslContextVersion")
+
+    // Spring core web functionality
+    compileOnly("org.springframework:spring-web")
+
+    // Logging
+    compileOnly("io.github.oshai:kotlin-logging-jvm:$kotlinLoggingVersion")
+
+    // Jackson FasterXML
+    compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin")
+
+    // Apache HTTP Client
+    implementation("org.apache.httpcomponents.core5:httpcore5")
+    implementation("org.apache.httpcomponents.client5:httpclient5")
 
     // Testing
-    testImplementation("com.ritense.valtimo:plugin-valtimo")
-    testImplementation("com.ritense.valtimo:process-document")
     testImplementation("com.ritense.valtimo:building-block")
-    testImplementation("com.ritense.valtimo:local-resource")
+    testImplementation("com.ritense.valtimo:contract")
+    testImplementation("com.ritense.valtimo:core")
+    testImplementation("com.ritense.valtimo:plugin")
+    testImplementation("com.ritense.valtimo:temporary-resource-storage")
     testImplementation("com.ritense.valtimo:test-utils-common")
 
-    testImplementation("org.springframework.boot:spring-boot-starter-web")
-    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    testImplementation("org.springframework.boot:spring-boot-starter-security")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-
-    testImplementation("org.mockito:mockito-core")
-    testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
 
     testImplementation("org.postgresql:postgresql")
 
-    testImplementation("org.jetbrains.kotlin:kotlin-test")
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
+    testImplementation("com.ritense.valtimo:plugin-valtimo")
+    testImplementation("com.ritense.valtimo:value-resolver")
+    testImplementation("com.ritense.valtimoplugins:mTLS-SSLContext:$mtlsSslContextVersion")
+
+    testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
+    testImplementation("com.fasterxml.jackson.module:jackson-module-kotlin")
 }
 
 apply(from = "gradle/publishing.gradle")
 
 openApiGenerate {
     generatorName = "kotlin"
-    inputSpec.set("$rootDir/backend/plugin/src/main/resources/piv-adapter-openapi.yaml")
-    outputDir.set("${getLayout().buildDirectory.get()}/generated")
-    packageName = "com.ritense.valtimoplugins.pivadapter.client"
+    inputSpec.set(layout.projectDirectory.file("src/main/resources/piv-adapter-openapi.yaml"))
+    outputDir.set(layout.buildDirectory.dir("generated"))
+    packageName = "com.rotterdam.pivadapter"
     generateApiDocumentation = false
     generateApiTests = false
     generateModelDocumentation = false
