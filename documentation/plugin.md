@@ -4,8 +4,7 @@
 
 ## Overview
 
-This plugin exposes the PIV Adapter API, a REST interface for sending requests for uittreksels, a
-binnengemeentelijke verhuizing or a buitengemeentelijke verhuizing to PIV.
+This plugin exposes the PIV Adapter API, a REST interface for sending requests for uittreksels to PIV.
 
 ## Dependencies
 
