@@ -39,7 +39,9 @@ dependencies {
     compileOnly("com.ritense.valtimo:plugin-valtimo")
     compileOnly("com.ritense.valtimo:value-resolver")
 
-    implementation("com.ritense.valtimoplugins:mTLS-SSLContext:$mtlsSslContextVersion")
+    implementation("com.ritense.valtimoplugins:mTLS-SSLContext:$mtlsSslContextVersion") {
+        exclude(group = "org.openapitools", module = "openapi-generator-gradle-plugin")
+    }
 
     // Spring core web functionality
     compileOnly("org.springframework:spring-web")
@@ -68,7 +70,9 @@ dependencies {
 
     testImplementation("com.ritense.valtimo:plugin-valtimo")
     testImplementation("com.ritense.valtimo:value-resolver")
-    testImplementation("com.ritense.valtimoplugins:mTLS-SSLContext:$mtlsSslContextVersion")
+    testImplementation("com.ritense.valtimoplugins:mTLS-SSLContext:$mtlsSslContextVersion") {
+        exclude(group = "org.openapitools", module = "openapi-generator-gradle-plugin")
+    }
 
     testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
     testImplementation("com.fasterxml.jackson.module:jackson-module-kotlin")
