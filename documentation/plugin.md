@@ -13,7 +13,7 @@ configuration.
 
 ```kotlin
 dependencies {
-    implementation("com.ritense.valtimoplugins:piv-adapter:0.0.7")
+    implementation("com.ritense.valtimoplugins:piv-adapter:1.0.0")
 }
 ```
 
@@ -22,7 +22,7 @@ dependencies {
 ```json
 {
   "dependencies": {
-    "@valtimo-plugins/piv-adapter": "0.0.7"
+    "@valtimo-plugins/piv-adapter": "1.0.0"
   }
 }
 ```
@@ -99,3 +99,10 @@ Add a service task to your BPMN process and link it to one of the actions above 
   actions.
 - After either action runs, read the stored result from its `resultProcessVariable` (or the default name)
   further on in the process, e.g. `pv:uittrekselAanvraagStatus` to branch on the HTTP status code.
+
+The example application also demonstrates calling the plugin from inside a Valtimo building block rather
+than directly from a case process (`backend/app/.../case/example/1-0-0/bpmn/with-building-block.bpmn` calling
+`backend/app/.../building-block/piv-adapter/1-0-0`). The building block's own document is populated from the
+case document via the call activity's `inputMappings`, the plugin actions run against that building block
+document, and their results are copied back onto the case document via `outputMappings` once the building
+block completes.
