@@ -1,7 +1,9 @@
-package com.ritense.valtimoplugins.pivadapter.service
+package com.ritense.valtimoplugins.pivadapter.client
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
+import com.ritense.valtimoplugins.pivadapter.client.HttpClientHelper
+import com.rotterdam.pivadapter.apis.StatusApi
 import com.rotterdam.pivadapter.apis.UittrekselApi
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory
@@ -49,6 +51,8 @@ class EsbClient {
     }
 
     fun uittrekselAanvraag(restClient: RestClient) = UittrekselApi(restClient)
+
+    fun status(restClient: RestClient) = StatusApi(restClient)
 
     companion object {
         private val logger = KotlinLogging.logger {}
