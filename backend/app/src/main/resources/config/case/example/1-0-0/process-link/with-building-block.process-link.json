@@ -1,0 +1,58 @@
+[
+  {
+    "activityId": "start-event",
+    "activityType": "bpmn:StartEvent:start",
+    "processLinkType": "form",
+    "formDefinitionName": "start-form-example"
+  },
+  {
+    "activityId": "piv-adapter-action",
+    "activityType": "bpmn:CallActivity:start",
+    "buildingBlockDefinitionKey": "piv-adapter",
+    "buildingBlockDefinitionVersionTag": "1.0.0",
+    "pluginConfigurationMappings": {
+      "piv-adapter": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33"
+    },
+    "inputMappings": [
+      {
+        "source": "doc:/bsn",
+        "target": "doc:/bsn"
+      },
+      {
+        "source": "doc:/zaakId",
+        "target": "doc:/zaakId"
+      },
+      {
+        "source": "doc:/emailadres",
+        "target": "doc:/emailadres"
+      },
+      {
+        "source": "doc:/telefoonnummerPrive",
+        "target": "doc:/telefoonnummerPrive"
+      },
+      {
+        "source": "doc:/telefoonnummerWerk",
+        "target": "doc:/telefoonnummerWerk"
+      },
+      {
+        "source": "doc:/telefoonnummerMobiel",
+        "target": "doc:/telefoonnummerMobiel"
+      }
+    ],
+    "outputMappings": [
+      {
+        "source": "doc:/uittrekselAanvraagStatus",
+        "target": "doc:/uittrekselAanvraagStatus"
+      },
+      {
+        "source": "doc:/pivAdapterVersion",
+        "target": "doc:/pivAdapterVersion"
+      },
+      {
+        "source": "doc:/pivAdapterApplication",
+        "target": "doc:/pivAdapterApplication"
+      }
+    ],
+    "processLinkType": "building-block"
+  }
+]

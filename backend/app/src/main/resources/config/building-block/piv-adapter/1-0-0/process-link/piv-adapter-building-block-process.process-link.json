@@ -1,0 +1,37 @@
+[
+    {
+        "activityId": "piv-adapter-status",
+        "activityType": "bpmn:ServiceTask:start",
+        "processLinkType": "plugin",
+        "pluginDefinitionKey": "piv-adapter",
+        "pluginActionDefinitionKey": "piv-status",
+        "pluginConfigurationId": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
+        "actionProperties": {
+            "resultProcessVariable": "pivAdapterStatus"
+        }
+    },
+    {
+        "activityId": "piv-adapter-uitreksel-aanvraag",
+        "activityType": "bpmn:ServiceTask:start",
+        "processLinkType": "plugin",
+        "pluginDefinitionKey": "piv-adapter",
+        "pluginActionDefinitionKey": "piv-uittreksel-aanvraag",
+        "pluginConfigurationId": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
+        "actionProperties": {
+            "zaakId": "doc:/zaakId",
+            "datumAanvraag": "2026-12-01",
+            "aanvraaggegevens": [
+                {
+                    "burgerservicenummer": "doc:/bsn",
+                    "uittrekselcode": "1",
+                    "indicatieGratis": false
+                }
+            ],
+            "emailadres": "doc:/emailadres",
+            "telefoonnummerPrive": "doc:/telefoonnummerPrive",
+            "telefoonnummerWerk": "doc:/telefoonnummerWerk",
+            "telefoonnummerMobiel": "doc:/telefoonnummerMobiel",
+            "resultProcessVariable": "uittrekselAanvraagStatus"
+        }
+    }
+]
