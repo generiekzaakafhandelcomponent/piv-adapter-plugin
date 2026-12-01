@@ -68,4 +68,61 @@
     [loading]="!obs.mTlsSllContextConfigurationItems"
   >
   </v-select>
+  <v-input
+    name="tokenBaseUrl"
+    [title]="'tokenBaseUrl' | pluginTranslate: pluginId | async"
+    [tooltip]="'tokenBaseUrlTooltip' | pluginTranslate: pluginId | async"
+    [margin]="true"
+    [disabled]="obs.disabled"
+    [defaultValue]="obs.prefill?.tokenBaseUrl"
+    [required]="true"
+    [widthPx]="350"
+    placeholder="https://login.microsoftonline.com"
+  >
+  </v-input>
+  <v-input
+    name="tenantUuid"
+    [title]="'tenantUuid' | pluginTranslate: pluginId | async"
+    [margin]="true"
+    [disabled]="obs.disabled"
+    [defaultValue]="obs.prefill?.tenantUuid"
+    [required]="true"
+    [trim]="true"
+    [widthPx]="350"
+  >
+  </v-input>
+  <v-input
+    name="tokenClientId"
+    [title]="'tokenClientId' | pluginTranslate: pluginId | async"
+    [margin]="true"
+    [disabled]="obs.disabled"
+    [defaultValue]="obs.prefill?.tokenClientId"
+    [required]="true"
+    [trim]="true"
+    [widthPx]="350"
+  >
+  </v-input>
+  <v-input
+    name="tokenSecret"
+    type="password"
+    [title]="'tokenSecret' | pluginTranslate: pluginId | async"
+    [margin]="true"
+    [disabled]="obs.disabled"
+    [defaultValue]="obs.prefill?.tokenSecret"
+    [required]="true"
+    [widthPx]="350"
+  >
+  </v-input>
+  <v-input
+    name="hipName"
+    [title]="'hipName' | pluginTranslate: pluginId | async"
+    [tooltip]="'hipNameTooltip' | pluginTranslate: pluginId | async"
+    [margin]="true"
+    [disabled]="obs.disabled"
+    [defaultValue]="obs.prefill?.hipName"
+    [required]="true"
+    [trim]="true"
+    [widthPx]="350"
+  >
+  </v-input>
 </v-form>

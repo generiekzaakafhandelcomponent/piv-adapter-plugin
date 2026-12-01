@@ -24,19 +24,20 @@
         "pluginActionDefinitionKey": "piv-uittreksel-aanvraag",
         "pluginConfigurationId": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
         "actionProperties": {
-            "zaakId": "EXAMPLE-ZAAK-0001",
-            "datumAanvraag": "2026-09-08",
+            "zaakId": "doc:/zaakId",
+            "datumAanvraag": "2026-12-01",
             "aanvraaggegevens": [
                 {
-                    "burgerservicenummer": "999993653",
+                    "burgerservicenummer": "doc:/bsn",
                     "uittrekselcode": "1",
                     "indicatieGratis": false
                 }
             ],
-            "emailadres": "example@ritense.com",
-            "telefoonnummerPrive": "0612345678",
-            "telefoonnummerWerk": null,
-            "telefoonnummerMobiel": null
+            "emailadres": "doc:/emailadres",
+            "telefoonnummerPrive": "doc:/telefoonnummerPrive",
+            "telefoonnummerWerk": "doc:/telefoonnummerWerk",
+            "telefoonnummerMobiel": "doc:/telefoonnummerMobiel",
+            "resultProcessVariable": "uittrekselAanvraagStatus"
         }
     }
 ]

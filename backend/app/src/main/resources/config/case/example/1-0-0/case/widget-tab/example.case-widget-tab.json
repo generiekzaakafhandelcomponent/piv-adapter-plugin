@@ -12,14 +12,68 @@
                     "columns": [
                         [
                             {
-                                "key": "name",
-                                "title": "Name",
-                                "value": "doc:/name",
+                                "key": "bsn",
+                                "title": "BSN",
+                                "value": "doc:/bsn",
                                 "displayProperties": {
                                     "type": "text",
                                     "hideWhenEmpty": false
                                 }
                             },
+                            {
+                                "key": "zaakId",
+                                "title": "Zaak ID",
+                                "value": "doc:/zaakId",
+                                "displayProperties": {
+                                    "type": "text",
+                                    "hideWhenEmpty": false
+                                }
+                            },
+                            {
+                                "key": "emailadres",
+                                "title": "Email address",
+                                "value": "doc:/emailadres",
+                                "displayProperties": {
+                                    "type": "text",
+                                    "hideWhenEmpty": false
+                                }
+                            },
+                            {
+                                "key": "telefoonnummerPrive",
+                                "title": "Phone number (private)",
+                                "value": "doc:/telefoonnummerPrive",
+                                "displayProperties": {
+                                    "type": "text",
+                                    "hideWhenEmpty": false
+                                }
+                            },
+                            {
+                                "key": "telefoonnummerWerk",
+                                "title": "Phone number (work)",
+                                "value": "doc:/telefoonnummerWerk",
+                                "displayProperties": {
+                                    "type": "text",
+                                    "hideWhenEmpty": false
+                                }
+                            },
+                            {
+                                "key": "telefoonnummerMobiel",
+                                "title": "Phone number (mobile)",
+                                "value": "doc:/telefoonnummerMobiel",
+                                "displayProperties": {
+                                    "type": "text",
+                                    "hideWhenEmpty": false
+                                }
+                            },
+                          {
+                            "key": "uittrekselAanvraagStatus",
+                            "title": "Uittreksel Aanvraag Status",
+                            "value": "doc:/uittrekselAanvraagStatus",
+                            "displayProperties": {
+                              "type": "text",
+                              "hideWhenEmpty": false
+                            }
+                          },
                             {
                                 "key": "pivAdapterApplication",
                                 "title": "Application",

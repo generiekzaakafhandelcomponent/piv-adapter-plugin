@@ -89,7 +89,12 @@ export class ConfigurationComponent implements PluginConfigurationComponent, OnI
     const valid = !!(
       formValue.configurationTitle &&
       formValue.mTlsSslContextConfiguration &&
-      formValue.baseUrl
+      formValue.baseUrl &&
+      formValue.tokenBaseUrl &&
+      formValue.tenantUuid &&
+      formValue.tokenClientId &&
+      formValue.tokenSecret &&
+      formValue.hipName
     );
     this.valid$.next(valid);
     this.valid.emit(valid);

@@ -35,6 +35,13 @@ const pivAdapterPluginSpecification: PluginSpecification = {
       authenticationEnabled: "Authenticatie ingeschakeld",
       authenticationEnabledJa: "Ja",
       authenticationEnabledNee: "Nee",
+      tokenBaseUrl: "Token basis-URL",
+      tokenBaseUrlTooltip: "De basis-URL van de Entra ID-tenant, bijvoorbeeld https://login.microsoftonline.com.",
+      tenantUuid: "Tenant-UUID",
+      tokenClientId: "Client-ID",
+      tokenSecret: "Client secret",
+      hipName: "HIP-naam",
+      hipNameTooltip: "De naam van de Entra ID-app-registratie die de Rotterdam API ontsluit.",
       "piv-uittreksel-aanvraag": "Uittreksel aanvragen",
       "piv-status": "PIV Adapter status opvragen",
       uittrekselAanvraagDescription:
@@ -57,6 +64,9 @@ const pivAdapterPluginSpecification: PluginSpecification = {
       telefoonnummerPrive: "Telefoonnummer privé",
       telefoonnummerWerk: "Telefoonnummer werk",
       telefoonnummerMobiel: "Telefoonnummer mobiel",
+      resultProcessVariable: "Resultaat procesvariabele",
+      resultProcessVariableTooltip:
+        "De naam van de procesvariabele waarin de HTTP-statuscode van de aanvraag wordt opgeslagen. Standaard: uittrekselAanvraagStatus.",
     },
     en: {
       title: "PIV Adapter Plugin",
@@ -66,6 +76,13 @@ const pivAdapterPluginSpecification: PluginSpecification = {
       authenticationEnabled: "Authentication enabled",
       authenticationEnabledJa: "Yes",
       authenticationEnabledNee: "No",
+      tokenBaseUrl: "Token base URL",
+      tokenBaseUrlTooltip: "Base URL of the Entra ID tenant, for example https://login.microsoftonline.com.",
+      tenantUuid: "Tenant UUID",
+      tokenClientId: "Client ID",
+      tokenSecret: "Client secret",
+      hipName: "HIP name",
+      hipNameTooltip: "Name of the Entra ID app registration that exposes the Rotterdam API.",
       "piv-uittreksel-aanvraag": "Request uittreksel",
       "piv-status": "Request PIV Adapter status",
       uittrekselAanvraagDescription:
@@ -88,6 +105,9 @@ const pivAdapterPluginSpecification: PluginSpecification = {
       telefoonnummerPrive: "Phone number (home)",
       telefoonnummerWerk: "Phone number (work)",
       telefoonnummerMobiel: "Phone number (mobile)",
+      resultProcessVariable: "Result process variable",
+      resultProcessVariableTooltip:
+        "Name of the process variable the request's HTTP status code is stored in. Defaults to uittrekselAanvraagStatus.",
     },
   },
 };

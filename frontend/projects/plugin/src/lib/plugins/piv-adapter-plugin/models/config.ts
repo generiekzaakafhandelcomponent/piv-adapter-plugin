@@ -20,6 +20,11 @@ interface PivAdapterPluginConfig extends PluginConfigurationData {
   baseUrl: string;
   authenticationEnabled: string;
   mTlsSslContextConfiguration: string;
+  tokenBaseUrl: string;
+  tenantUuid: string;
+  tokenClientId: string;
+  tokenSecret: string;
+  hipName: string;
 }
 
 /**
@@ -42,6 +47,7 @@ interface PivUittrekselAanvraagConfig extends FunctionConfigurationData {
   telefoonnummerPrive: string;
   telefoonnummerWerk: string | null;
   telefoonnummerMobiel: string | null;
+  resultProcessVariable: string | null;
 }
 
 /**
@@ -66,6 +72,7 @@ interface PivUittrekselAanvraagFormValue {
   telefoonnummerPrive?: string;
   telefoonnummerWerk?: string;
   telefoonnummerMobiel?: string;
+  resultProcessVariable?: string;
 }
 
 export {

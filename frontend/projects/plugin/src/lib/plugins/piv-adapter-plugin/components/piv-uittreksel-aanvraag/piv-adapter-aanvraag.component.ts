@@ -124,6 +124,7 @@ export class PivAdapterAanvraagComponent implements FunctionConfigurationCompone
       telefoonnummerPrive: formValue.telefoonnummerPrive!,
       telefoonnummerWerk: formValue.telefoonnummerWerk || null,
       telefoonnummerMobiel: formValue.telefoonnummerMobiel || null,
+      resultProcessVariable: formValue.resultProcessVariable || null,
     };
   }
 

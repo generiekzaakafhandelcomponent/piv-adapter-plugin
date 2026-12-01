@@ -20,8 +20,8 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.PluginFactory
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimo.contract.annotation.SkipComponentScan
-import com.ritense.valtimoplugins.pivadapter.client.PivAdapterService
-import com.ritense.valtimoplugins.pivadapter.service.EsbClient
+import com.ritense.valtimoplugins.pivadapter.client.EsbClient
+import com.ritense.valueresolver.ValueResolverService
 import org.springframework.stereotype.Component
 
 /**
@@ -30,11 +30,11 @@ import org.springframework.stereotype.Component
  */
 class PivAdapterPluginFactory(
     pluginService: PluginService,
-    private val pivAdapterService: PivAdapterService,
     private val esbClient: EsbClient,
+    private val valueResolverService: ValueResolverService,
     private val objectMapper: ObjectMapper,
 
     ) : PluginFactory<PivAdapterPlugin>(pluginService) {
     override fun create(): PivAdapterPlugin = PivAdapterPlugin(
-        pivAdapterService, esbClient, objectMapper)
+         esbClient, valueResolverService, objectMapper)
 }

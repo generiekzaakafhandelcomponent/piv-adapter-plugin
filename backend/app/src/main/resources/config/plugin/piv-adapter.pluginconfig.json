@@ -4,9 +4,20 @@
     "title": "PIV Adapter (Autodeployed)",
     "pluginDefinitionKey": "piv-adapter",
     "properties": {
-      "baseUrl": "http://localhost:8888/pivadapter/v1/",
+      "baseUrl": "${PIV_ADAPTER_BASE_URL}",
       "mTlsSslContextConfiguration": "63b44b21-9bd2-42f2-a11e-a4f68837e076",
-      "authenticationEnabled": "true"
+      "authenticationEnabled": "true",
+      "tokenBaseUrl": "${TOKEN_BASE_URL}",
+      "tenantUuid": "${TENANT_UUID}",
+      "tokenClientId": "${TOKEN_CLIENT_ID}",
+      "tokenSecret": "${TOKEN_SECRET}",
+      "hipName": "${HIP_NAME}"
     }
   }
 ]
+
+
+
+
+
+

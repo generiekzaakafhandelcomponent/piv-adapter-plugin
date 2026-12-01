@@ -108,6 +108,18 @@
     [widthPx]="350"
   >
   </v-input>
+  <v-input
+    name="resultProcessVariable"
+    [title]="'resultProcessVariable' | pluginTranslate: pluginId | async"
+    [tooltip]="'resultProcessVariableTooltip' | pluginTranslate: pluginId | async"
+    [margin]="true"
+    [defaultValue]="obs.prefill?.resultProcessVariable"
+    [disabled]="obs.disabled"
+    [trim]="true"
+    [widthPx]="350"
+    placeholder="uittrekselAanvraagStatus"
+  >
+  </v-input>
 </v-form>
 
 <!--

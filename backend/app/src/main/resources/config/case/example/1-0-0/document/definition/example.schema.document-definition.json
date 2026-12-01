@@ -1,20 +1,44 @@
 {
-    "$id": "example.schema",
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "Example",
-    "type": "object",
-    "properties": {
-        "name": {
-            "type": "string",
-            "description": "Name"
-        },
-        "pivAdapterApplication": {
-            "type": "string",
-            "description": "Application reported by the PIV Adapter status endpoint"
-        },
-        "pivAdapterVersion": {
-            "type": "string",
-            "description": "Version reported by the PIV Adapter status endpoint"
-        }
+  "$id": "example.schema",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Example",
+  "type": "object",
+  "properties": {
+    "bsn": {
+      "type": "string",
+      "description": "bsn"
+    },
+    "zaakId": {
+      "type": "string",
+      "description": "zaak Id"
+    },
+    "emailadres": {
+      "type": "string",
+      "description": "email adres"
+    },
+    "telefoonnummerPrive": {
+      "type": "string",
+      "description": "telefoonnummer Prive"
+    },
+    "telefoonnummerWerk": {
+      "type": "string",
+      "description": "telefoonnummer Werk"
+    },
+    "telefoonnummerMobiel": {
+      "type": "string",
+      "description": "telefoonnummer Mobiel"
+    },
+    "pivAdapterApplication": {
+      "type": "string",
+      "description": "Application reported by the PIV Adapter status endpoint"
+    },
+    "pivAdapterVersion": {
+      "type": "string",
+      "description": "Version reported by the PIV Adapter status endpoint"
+    },
+    "uittrekselAanvraagStatus": {
+      "type": "integer",
+      "description": "Uittreksel Aanvraag Status"
     }
+  }
 }

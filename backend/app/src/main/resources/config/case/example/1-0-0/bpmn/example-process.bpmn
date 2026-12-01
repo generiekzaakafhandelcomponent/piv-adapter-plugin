@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.23.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0">
   <bpmn:collaboration id="Collaboration_1">
     <bpmn:participant id="example-participant" name="Example Process" processRef="example-process" />
   </bpmn:collaboration>
@@ -8,6 +8,7 @@
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:serviceTask id="piv-status-action" name="Check PIV Adapter status">
+      <bpmn:extensionElements />
       <bpmn:incoming>Flow_1</bpmn:incoming>
       <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -16,12 +17,14 @@
     <bpmn:sequenceFlow id="Flow_1qtkne0" sourceRef="piv-uittreksel-aanvraag" targetRef="end-event" />
     <bpmn:endEvent id="end-event" name="Process ended">
       <bpmn:extensionElements>
-        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/pivAdapterApplication&#39;, pivAdapterStatus.application)}" event="start" />
         <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/pivAdapterVersion&#39;, pivAdapterStatus.version)}" event="start" />
+        <camunda:executionListener expression="" event="start" />
+        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/uittrekselAanvraagStatus&#39;, uittrekselAanvraagStatus)}" event="start" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1qtkne0</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:serviceTask id="piv-uittreksel-aanvraag" name="Vraag een uittreksel aan bij PIV">
+      <bpmn:extensionElements />
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_1qtkne0</bpmn:outgoing>
     </bpmn:serviceTask>

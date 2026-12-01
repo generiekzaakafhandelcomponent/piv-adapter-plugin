@@ -1,30 +1,76 @@
 {
-    "display": "form",
-    "components": [
-        {
-            "key": "html",
-            "type": "htmlelement",
-            "input": false,
-            "label": "Instructions",
-            "content": "Start a new example case. The PIV Adapter plugin will call the status endpoint during execution.",
-            "tableView": false,
-            "refreshOnChange": false
-        },
-        {
-            "key": "name",
-            "type": "textfield",
-            "input": true,
-            "label": "Name",
-            "tableView": true,
-            "applyMaskOn": "change"
-        },
-        {
-            "key": "submit",
-            "type": "button",
-            "input": true,
-            "label": "Start",
-            "tableView": false,
-            "disableOnInvalid": true
-        }
-    ]
+  "display": "form",
+  "components": [
+    {
+      "key": "html",
+      "type": "htmlelement",
+      "input": false,
+      "label": "Instructions",
+      "content": "Start a new example case. The PIV Adapter plugin will call the status endpoint during execution.",
+      "tableView": false,
+      "refreshOnChange": false
+    },
+    {
+      "key": "bsn",
+      "type": "textfield",
+      "input": true,
+      "label": "Bsn",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "999993653"
+    },
+    {
+      "key": "zaakId",
+      "type": "textfield",
+      "input": true,
+      "label": "Zaak ID",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "EXAMPLE-ZAAK-0001"
+    },
+    {
+      "key": "emailadres",
+      "type": "textfield",
+      "input": true,
+      "label": "Email adres",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "example@ritense.com"
+    },
+    {
+      "key": "telefoonnummerPrive",
+      "type": "textfield",
+      "input": true,
+      "label": "Telefoonnummer Prive",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "0611111111"
+    },
+    {
+      "key": "telefoonnummerWerk",
+      "type": "textfield",
+      "input": true,
+      "label": "telefoonnummer werk",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "0622222222"
+    },
+    {
+      "key": "telefoonnummerMobiel",
+      "type": "textfield",
+      "input": true,
+      "label": "telefoonnummer mobiel",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "0633333333"
+    },
+    {
+      "key": "submit",
+      "type": "button",
+      "input": true,
+      "label": "Start",
+      "tableView": false,
+      "disableOnInvalid": true
+    }
+  ]
 }
