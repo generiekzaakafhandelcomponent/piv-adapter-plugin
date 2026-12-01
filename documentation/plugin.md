@@ -1,10 +1,11 @@
 # Plugin Documentation
 
-<!-- Use this page to document your plugin. Below is a suggested structure. -->
-
 ## Overview
 
-This plugin exposes the PIV Adapter API, a REST interface for sending requests for uittreksels to PIV.
+This plugin exposes the PIV Adapter API, a REST interface for sending requests for uittreksels to PIV, and
+for checking that the endpoint is reachable. Outgoing requests are authenticated with an mTLS client
+certificate and/or an OAuth2 client-credentials bearer token against Entra ID (Azure AD), depending on
+configuration.
 
 ## Dependencies
 
@@ -12,7 +13,7 @@ This plugin exposes the PIV Adapter API, a REST interface for sending requests f
 
 ```kotlin
 dependencies {
-    implementation("com.ritense.valtimoplugins:piv-adapter-plugin:0.0.1")
+    implementation("com.ritense.valtimoplugins:piv-adapter:0.0.7")
 }
 ```
 
@@ -21,7 +22,7 @@ dependencies {
 ```json
 {
   "dependencies": {
-    "@valtimo-plugins/piv-adapter-plugin": "0.0.7"
+    "@valtimo-plugins/piv-adapter": "0.0.7"
   }
 }
 ```
@@ -31,7 +32,7 @@ In your `app.module.ts`:
 ```typescript
 import {
     PivAdapterPluginModule, pivAdapterPluginSpecification,
-} from '@valtimo-plugins/piv-adapter-plugin';
+} from '@valtimo-plugins/piv-adapter';
 
 @NgModule({
     imports: [
@@ -50,28 +51,51 @@ import {
 
 ## Configuration
 
-List the plugin configuration properties and how to set them.
+| Property                      | Type                        | Required | Secret | Description                                                                                                    |
+|--------------------------------|------------------------------|----------|--------|------------------------------------------------------------------------------------------------------------------|
+| `baseUrl`                      | string (URL)                | Yes      | No     | Base URL of the PIV Adapter API, including its servlet path, e.g. `https://piv.example.nl/esuite/pivadapter`     |
+| `mTlsSslContextConfiguration`   | mTLS SSLContext plugin      | Yes      | No     | The mTLS SSLContext plugin instance used to build a client-certificate-authenticated HTTP client                 |
+| `authenticationEnabled`        | string (`"true"`/`"false"`) | Yes      | No     | Whether to use the mTLS client certificate HTTP client (`true`, default) or a plain HTTP client (`false`)        |
+| `tokenBaseUrl`                 | string (URL)                | Yes      | No     | Base URL of the Entra ID tenant's token endpoint, e.g. `https://login.microsoftonline.com`                       |
+| `tenantUuid`                   | string                      | Yes      | No     | The Entra ID tenant ID                                                                                            |
+| `tokenClientId`                | string                      | Yes      | No     | OAuth2 client-credentials client ID                                                                               |
+| `tokenSecret`                  | string                      | Yes      | Yes    | OAuth2 client-credentials client secret                                                                          |
+| `hipName`                      | string                      | Yes      | No     | Name of the Entra ID app registration ("HIP") exposing the Rotterdam API; builds the requested scope `api://{hipName}/.default` |
 
-| Property          | Type   | Required | Description                                                                              |
-|-------------------|--------|----------|------------------------------------------------------------------------------------------|
-| pivAdapterBaseUrl | string | Yes      | Base URL of the PIV Adapter API, including its servlet path, e.g. `https://piv.example.nl/esuite/pivadapter` |
+Every outgoing request is sent with a `Bearer` access token fetched via the OAuth2 client-credentials grant
+(`POST {tokenBaseUrl}/{tenantUuid}/oauth2/v2.0/token`). The token is cached in memory per plugin instance and
+refreshed shortly before it expires, so it isn't fetched on every single request.
 
 ## Actions
 
 Each action maps onto one endpoint of `piv-adapter-openapi.yaml`.
 
-| Action key                     | Endpoint                        | Description                                       |
-|--------------------------------|---------------------------------|---------------------------------------------------|
-| `piv-uittreksel-aanvraag`      | `POST /v1/uittrekselAanvraag`   | Requests one or more uittreksels                  |
-| `piv-status`                   | `GET /v1/status`                | Checks whether the endpoint is reachable          |
+| Action key                | Endpoint                   | Description                               |
+|----------------------------|------------------------------|--------------------------------------------|
+| `piv-uittreksel-aanvraag`  | `POST /uittrekselAanvraag`  | Requests one or more uittreksels            |
+| `piv-status`               | `GET /status`               | Checks whether the endpoint is reachable    |
 
-The request payloads are configured field by field, so each value can be filled from a process
-variable or the case document (`pv:` / `doc:`). Values nested inside the list property
-(`aanvraaggegevens`) are static configuration and are not placeholder-resolved.
+The request payloads are configured field by field, so each value can be filled from a process variable or
+the case document (`pv:` / `doc:` / `case:`). Unlike other plugins, values nested inside the
+`aanvraaggegevens` list property are also placeholder-resolved, row by row, rather than treated as static
+configuration.
 
-`piv-status` stores the reported `application` and `version` as a map in the process variable named by
-its optional `resultProcessVariable` property, which defaults to `pivAdapterStatus`.
+Both actions accept an optional `resultProcessVariable` property:
+
+- `piv-status` stores the reported `application` and `version` as a map in the process variable it names,
+  defaulting to `pivAdapterStatus`.
+- `piv-uittreksel-aanvraag` stores the response's HTTP status code in the process variable it names,
+  defaulting to `uittrekselAanvraagStatus`.
 
 ## Usage
 
-Explain how to use the plugin in a process, with examples if applicable.
+Add a service task to your BPMN process and link it to one of the actions above through a process link.
+
+- For `piv-uittreksel-aanvraag`, configure `zaakId`, `datumAanvraag`, one or more rows in
+  `aanvraaggegevens` (each with a `burgerservicenummer` and `uittrekselcode`), and contact details. Any text
+  field may be a literal value or a `pv:`/`doc:`/`case:` placeholder, for example `doc:/aanvrager/bsn` or
+  `pv:zaakId`.
+- For `piv-status`, no fields are required; it's typically used as a connectivity check before running other
+  actions.
+- After either action runs, read the stored result from its `resultProcessVariable` (or the default name)
+  further on in the process, e.g. `pv:uittrekselAanvraagStatus` to branch on the HTTP status code.
