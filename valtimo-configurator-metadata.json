@@ -1,5 +1,5 @@
 {
-    "name": "piv-adapter-plugin",
+    "name": "piv-adapter",
     "version": 1,
     "backend": [
         {
