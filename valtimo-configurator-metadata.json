@@ -3,11 +3,11 @@
     "version": 1,
     "backend": [
         {
-            "import": "com.ritense.valtimoplugins:piv-adapter-plugin"
+            "import": "com.ritense.valtimoplugins:piv-adapter"
         }
     ],
     "frontend": {
-        "import": "@valtimo-plugins/piv-adapter-plugin",
+        "import": "@valtimo-plugins/piv-adapter",
         "codeAdditions": [
             {
                 "spec": "pivAdapterPluginSpecification",
