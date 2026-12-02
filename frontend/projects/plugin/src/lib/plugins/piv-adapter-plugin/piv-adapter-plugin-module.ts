@@ -21,6 +21,7 @@ import {
   FormModule,
   InputModule as ValtimoInputModule,
   MultiInputFormModule,
+  RadioModule,
   SelectModule,
 } from "@valtimo/components";
 import {ConfigurationComponent} from "./components/configuration/configuration.component";
@@ -34,6 +35,7 @@ import {PivAdapterAanvraagComponent} from "./components/piv-uittreksel-aanvraag/
     FormModule,
     ValtimoInputModule,
     MultiInputFormModule,
+    RadioModule,
     SelectModule,
   ],
   exports: [ConfigurationComponent, PivAdapterAanvraagComponent],

@@ -18,7 +18,7 @@
     <bpmn:endEvent id="end-event" name="Process ended">
       <bpmn:extensionElements>
         <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/pivAdapterVersion&#39;, pivAdapterStatus.version)}" event="start" />
-        <camunda:executionListener expression="" event="start" />
+        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/pivAdapterApplication&#39;, pivAdapterStatus.application)}" event="start" />
         <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/uittrekselAanvraagStatus&#39;, uittrekselAanvraagStatus)}" event="start" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1qtkne0</bpmn:incoming>

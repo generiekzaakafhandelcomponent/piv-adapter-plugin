@@ -15,9 +15,9 @@
     </bpmn:serviceTask>
     <bpmn:endEvent id="Event_0003gjm">
       <bpmn:extensionElements>
-        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/pivAdapterVersion&#39;, pivAdapterStatus.version)}" event="start" />
-        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/uittrekselAanvraagStatus&#39;, uittrekselAanvraagStatus)}" event="start" />
-        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/pivAdapterApplication&#39;, pivAdapterStatus.application)}" event="start" />
+        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/piv-adapter-response/uittrekselAanvraagStatus&#39;, uittrekselAanvraagStatus)}" event="start" />
+        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/piv-adapter-response/pivAdapterVersion&#39;, pivAdapterStatus.version)}" event="start" />
+        <camunda:executionListener expression="${valueResolverDelegateService.handleValue(execution, &#39;doc:/piv-adapter-response/pivAdapterApplication&#39;, pivAdapterStatus.application)}" event="start" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1xrnvay</bpmn:incoming>
     </bpmn:endEvent>

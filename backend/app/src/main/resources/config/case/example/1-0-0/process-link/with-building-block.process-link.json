@@ -16,40 +16,64 @@
     "inputMappings": [
       {
         "source": "doc:/bsn",
-        "target": "doc:/bsn"
+        "target": "doc:/aanvraaggegevens/0/burgerservicenummer"
+      },
+      {
+        "source": "doc:/uittrekselcode",
+        "target": "doc:/aanvraaggegevens/0/uittrekselcode"
+      },
+      {
+        "source": "doc:/indicatieGratis",
+        "target": "doc:/aanvraaggegevens/0/indicatieGratis"
+      },
+      {
+        "source": "doc:/bsn",
+        "target": "doc:/aanvraaggegevens/1/burgerservicenummer"
+      },
+      {
+        "source": "doc:/uittrekselcode",
+        "target": "doc:/aanvraaggegevens/1/uittrekselcode"
+      },
+      {
+        "source": "doc:/indicatieGratis",
+        "target": "doc:/aanvraaggegevens/1/indicatieGratis"
       },
       {
         "source": "doc:/zaakId",
-        "target": "doc:/zaakId"
+        "target": "doc:/zaakgegevens/zaakID"
+      },
+      {
+        "source": "doc:/datumAanvraag",
+        "target": "doc:/zaakgegevens/datumAanvraag"
       },
       {
         "source": "doc:/emailadres",
-        "target": "doc:/emailadres"
+        "target": "doc:/contactgegevens/emailadres"
       },
       {
         "source": "doc:/telefoonnummerPrive",
-        "target": "doc:/telefoonnummerPrive"
+        "target": "doc:/contactgegevens/telefoonnummerPrive"
       },
       {
         "source": "doc:/telefoonnummerWerk",
-        "target": "doc:/telefoonnummerWerk"
+        "target": "doc:/contactgegevens/telefoonnummerWerk"
       },
       {
         "source": "doc:/telefoonnummerMobiel",
-        "target": "doc:/telefoonnummerMobiel"
+        "target": "doc:/contactgegevens/telefoonnummerMobiel"
       }
     ],
     "outputMappings": [
       {
-        "source": "doc:/uittrekselAanvraagStatus",
+        "source": "doc:/piv-adapter-response/uittrekselAanvraagStatus",
         "target": "doc:/uittrekselAanvraagStatus"
       },
       {
-        "source": "doc:/pivAdapterVersion",
+        "source": "doc:/piv-adapter-response/pivAdapterVersion",
         "target": "doc:/pivAdapterVersion"
       },
       {
-        "source": "doc:/pivAdapterApplication",
+        "source": "doc:/piv-adapter-response/pivAdapterApplication",
         "target": "doc:/pivAdapterApplication"
       }
     ],

@@ -30,7 +30,7 @@
                 {
                     "burgerservicenummer": "doc:/bsn",
                     "uittrekselcode": "1",
-                    "indicatieGratis": false
+                    "indicatieGratis": "false"
                 }
             ],
             "emailadres": "doc:/emailadres",

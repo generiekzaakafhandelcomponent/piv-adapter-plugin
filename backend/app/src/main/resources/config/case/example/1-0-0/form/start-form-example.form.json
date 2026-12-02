@@ -29,6 +29,33 @@
       "defaultValue": "EXAMPLE-ZAAK-0001"
     },
     {
+      "key": "datumAanvraag",
+      "type": "textfield",
+      "input": true,
+      "label": "Email adres",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "2026-01-01"
+    },
+    {
+      "key": "uittrekselcode",
+      "type": "textfield",
+      "input": true,
+      "label": "uittreksel code",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": "123"
+    },
+    {
+      "key": "indicatieGratis",
+      "type": "textfield",
+      "input": true,
+      "label": "indicatie gratis?",
+      "tableView": true,
+      "applyMaskOn": "change",
+      "defaultValue": true
+    },
+    {
       "key": "emailadres",
       "type": "textfield",
       "input": true,

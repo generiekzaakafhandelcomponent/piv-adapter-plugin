@@ -21,7 +21,9 @@ import {
   PluginTranslationService,
 } from "@valtimo/plugin";
 import {BehaviorSubject, combineLatest, map, Observable, of, Subscription, switchMap, take} from "rxjs";
+import {RadioValue} from "@valtimo/components";
 import {
+  IndicatieGratisInputType,
   PivUittrekselAanvraagConfig,
   PivUittrekselAanvraagFormValue,
   UittrekselaanvraagGegeven,
@@ -42,11 +44,13 @@ export class PivAdapterAanvraagComponent implements FunctionConfigurationCompone
   @Output() configuration: EventEmitter<FunctionConfigurationData> = new EventEmitter<FunctionConfigurationData>();
 
   public indicatieGratisItems$!: Observable<Array<{id: string; text: string}>>;
+  public indicatieGratisInputTypeOptions$!: Observable<RadioValue[]>;
   public prefillAanvraaggegevens$!: Observable<Array<UittrekselaanvraagGegevenFormValue> | undefined>;
 
   private saveSubscription!: Subscription;
   private readonly formValue$ = new BehaviorSubject<PivUittrekselAanvraagFormValue | null>(null);
   private readonly valid$ = new BehaviorSubject<boolean>(false);
+  private readonly indicatieGratisInputTypeByRow = new Map<string, BehaviorSubject<IndicatieGratisInputType>>();
 
   constructor(private readonly pluginTranslationService: PluginTranslationService) {
   }
@@ -59,6 +63,15 @@ export class PivAdapterAanvraagComponent implements FunctionConfigurationCompone
       map(([ja, nee]) => [
         {id: "true", text: ja},
         {id: "false", text: nee},
+      ])
+    );
+    this.indicatieGratisInputTypeOptions$ = combineLatest([
+      this.pluginTranslationService.translate("indicatieGratisInputTypeSelection", this.pluginId),
+      this.pluginTranslationService.translate("indicatieGratisInputTypeText", this.pluginId),
+    ]).pipe(
+      map(([selection, text]) => [
+        {value: "selection", title: selection},
+        {value: "text", title: text},
       ])
     );
     this.prefillAanvraaggegevens$ = (this.prefillConfiguration$ ?? of(null)).pipe(
@@ -90,6 +103,43 @@ export class PivAdapterAanvraagComponent implements FunctionConfigurationCompone
     this.valid.emit(valid);
   }
 
+  public getIndicatieGratisInputType$(
+    uuid: string,
+    prefill?: UittrekselaanvraagGegevenFormValue
+  ): Observable<IndicatieGratisInputType> {
+    return this.indicatieGratisInputTypeSubject(uuid, prefill).asObservable();
+  }
+
+  public onIndicatieGratisInputTypeChange(inputType: IndicatieGratisInputType, uuid: string): void {
+    this.indicatieGratisInputTypeSubject(uuid).next(inputType);
+  }
+
+  public onUittrekselRowDeleted(uuid: string): void {
+    this.indicatieGratisInputTypeByRow.delete(uuid);
+  }
+
+  /**
+   * A placeholder expression (doc:/pv:/case:) can't be shown as a Ja/Nee selection, so rows whose
+   * stored value isn't the literal "true"/"false" start out in text mode.
+   */
+  public resolveIndicatieGratisInputType(indicatieGratis?: string): IndicatieGratisInputType {
+    return indicatieGratis && indicatieGratis !== "true" && indicatieGratis !== "false" ? "text" : "selection";
+  }
+
+  private indicatieGratisInputTypeSubject(
+    uuid: string,
+    prefill?: UittrekselaanvraagGegevenFormValue
+  ): BehaviorSubject<IndicatieGratisInputType> {
+    let subject = this.indicatieGratisInputTypeByRow.get(uuid);
+    if (!subject) {
+      subject = new BehaviorSubject<IndicatieGratisInputType>(
+        this.resolveIndicatieGratisInputType(prefill?.indicatieGratis)
+      );
+      this.indicatieGratisInputTypeByRow.set(uuid, subject);
+    }
+    return subject;
+  }
+
   private openSaveSubscription(): void {
     this.saveSubscription = this.save$
       ?.pipe(
@@ -103,8 +153,9 @@ export class PivAdapterAanvraagComponent implements FunctionConfigurationCompone
   }
 
   /**
-   * The form only produces strings. Convert indicatieGratis back to a boolean and turn the empty
-   * optional phone numbers into null, so the backend receives the types its action expects.
+   * The form only produces strings. Turn the empty optional phone numbers into null, so the
+   * backend receives the types its action expects. indicatieGratis is passed through as-is: the
+   * backend resolves it itself, whether it's "true"/"false" or a pv:/doc:/case: placeholder.
    */
   private toConfiguration(formValue: PivUittrekselAanvraagFormValue): PivUittrekselAanvraagConfig {
     return {
@@ -116,7 +167,7 @@ export class PivAdapterAanvraagComponent implements FunctionConfigurationCompone
           uittrekselcode: row.uittrekselcode!,
         };
         if (row.indicatieGratis) {
-          gegeven.indicatieGratis = row.indicatieGratis === "true";
+          gegeven.indicatieGratis = row.indicatieGratis;
         }
         return gegeven;
       }),
@@ -141,9 +192,7 @@ export class PivAdapterAanvraagComponent implements FunctionConfigurationCompone
     return aanvraaggegevens.map(gegeven => ({
       burgerservicenummer: gegeven.burgerservicenummer ?? "",
       uittrekselcode: gegeven.uittrekselcode ?? "",
-      indicatieGratis: gegeven.indicatieGratis === undefined || gegeven.indicatieGratis === null
-        ? ""
-        : String(gegeven.indicatieGratis),
+      indicatieGratis: gegeven.indicatieGratis ?? "",
     }));
   }
 }
