@@ -2,10 +2,6 @@
 
 Overzicht van wijzigingen per versie van de PIV Adapter plugin.
 
-## 0.0.8
-
-Ondersteuning voor Valtimo 13.48.0.
-
 ## 0.0.1
 
 Eerste opzet
@@ -20,7 +16,16 @@ Adding release notes
 
 ## 0.0.7
 
-- Renamed the plugin artifact from `piv-adapter-plugin` to `piv-adapter`.
+Renamed the plugin artifact from `piv-adapter-plugin` to `piv-adapter`.
+
+## 0.0.8
+
+Ondersteuning voor Valtimo 13.48.0.
+
+## 1.0.0
+
+First stable release.
+
 - Upgraded Valtimo dependencies to 13.56.0 and updated the PIV Adapter API paths accordingly.
 - Added mTLS client-certificate support (`mTlsSslContextConfiguration`) and an `authenticationEnabled`
   toggle for the outgoing REST client.
@@ -33,3 +38,5 @@ Adding release notes
 - Wired the `piv-status` action up to a real PIV Adapter status call.
 - Removed the `piv-binnen-verhuis-aanvraag` and `piv-buiten-verhuis-aanvraag` actions; the plugin now covers
   only uittreksels.
+- Added an example of calling the plugin from inside a building block, including propagating case data in
+  and status results back out, to the example application.

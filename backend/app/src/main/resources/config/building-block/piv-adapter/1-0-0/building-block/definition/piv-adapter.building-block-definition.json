@@ -1,0 +1,7 @@
+{
+    "key": "piv-adapter",
+    "name": "Uitreksel aanvragen PIV Adapter",
+    "description": "Uitreksel aanvragen met PIV Adapter",
+    "versionTag": "1.0.0",
+    "final": false
+}

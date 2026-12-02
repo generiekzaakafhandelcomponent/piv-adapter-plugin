@@ -1,0 +1,52 @@
+{
+  "$id": "piv-adapter.schema",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Uitreksel aanvragen met PIV Adapter",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title of the document"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the document"
+    },
+    "fileName": {
+      "type": "string",
+      "description": "Name of the document"
+    },
+    "confidentialityLevel": {
+      "type": "string",
+      "description": "Confidentiality Level document"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status document"
+    },
+    "language": {
+      "type": "string",
+      "description": "Language document"
+    },
+    "temporaryDocumentId": {
+      "type": "string",
+      "description": "Id of temporary stored document"
+    },
+    "localDocumentLocation": {
+      "type": "string",
+      "description": "Id of temporary stored document"
+    },
+    "informationObjectTypeUrl": {
+      "type": "string",
+      "description": "Information object type url"
+    },
+    "pivAdapterVersion": {
+      "type": "string",
+      "description": "Version reported by the PIV Adapter status endpoint"
+    },
+    "uittrekselAanvraagStatus": {
+      "type": "integer",
+      "description": "HTTP status code of the uittreksel aanvraag response"
+    }
+  }
+}
