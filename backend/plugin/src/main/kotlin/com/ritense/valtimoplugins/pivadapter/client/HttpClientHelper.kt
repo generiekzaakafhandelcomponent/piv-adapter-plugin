@@ -7,7 +7,6 @@ import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuil
 import org.apache.hc.client5.http.ssl.SSLConnectionSocketFactoryBuilder
 
 object HttpClientHelper {
-
     fun createDefaultHttpClient(): CloseableHttpClient = HttpClients.createDefault()
 
     fun createSecureHttpClient(mTlsSslContext: MTlsSslContext): CloseableHttpClient =
