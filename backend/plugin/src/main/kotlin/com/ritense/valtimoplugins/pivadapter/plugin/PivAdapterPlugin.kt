@@ -25,7 +25,7 @@ import com.ritense.plugin.annotation.PluginActionProperty
 import com.ritense.plugin.annotation.PluginProperty
 import com.ritense.processlink.domain.ActivityTypeWithEventName.SERVICE_TASK_START
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
-import com.ritense.valtimoplugins.pivadapter.client.EsbClient
+import com.ritense.valtimoplugins.pivadapter.client.PivAdapterEsbClient
 import com.ritense.valueresolver.ValueResolverService
 import com.rotterdam.pivadapter.models.Contactgegevens
 import com.rotterdam.pivadapter.models.Uittrekselaanvraag
@@ -65,7 +65,7 @@ private data class CachedToken(
     description = "Stuurt verzoeken om uittreksels naar PIV.",
 )
 open class PivAdapterPlugin(
-    private val esbClient: EsbClient,
+    private val pivAdapterEsbClient: PivAdapterEsbClient,
     private val valueResolverService: ValueResolverService,
     private val objectMapper: ObjectMapper,
 ) {
@@ -170,7 +170,7 @@ open class PivAdapterPlugin(
                         resolvedValues[TELEFOONNUMMER_MOBIEL] as String?,
                     ),
             )
-        val response = esbClient.uittrekselAanvraag(restClient()).uittrekselAanvraagWithHttpInfo(aanvraag)
+        val response = pivAdapterEsbClient.uittrekselAanvraag(restClient()).uittrekselAanvraagWithHttpInfo(aanvraag)
         logger.debug { "uittrekselAanvraag: Response code: " + response.statusCode }
 
         execution.setVariable(
@@ -198,7 +198,7 @@ open class PivAdapterPlugin(
         execution: DelegateExecution,
         @PluginActionProperty resultProcessVariable: String?,
     ) {
-        val status = esbClient.status(restClient()).status()
+        val status = pivAdapterEsbClient.status(restClient()).status()
         logger.debug { "PIV Adapter status: application ${status.application}, version ${status.version}" }
 
         execution.setVariable(
@@ -234,7 +234,7 @@ open class PivAdapterPlugin(
         objectMapper.copy().setDefaultPropertyInclusion(JsonInclude.Include.NON_ABSENT)
 
     private fun restClient(): RestClient =
-        esbClient
+        pivAdapterEsbClient
             .createRestClient(
                 objectMapper = objectMapperWithNonAbsentInclusion(objectMapper),
                 baseUrl = baseUrl.toString(),
@@ -267,7 +267,7 @@ open class PivAdapterPlugin(
             ).joinToString("&") { (key, value) -> "$key=${URLEncoder.encode(value, StandardCharsets.UTF_8)}" }
 
         val tokenRestClient =
-            esbClient.createRestClient(
+            pivAdapterEsbClient.createRestClient(
                 objectMapper = objectMapper,
                 baseUrl = tokenBaseUrl.toString(),
                 authenticationEnabled = false,
