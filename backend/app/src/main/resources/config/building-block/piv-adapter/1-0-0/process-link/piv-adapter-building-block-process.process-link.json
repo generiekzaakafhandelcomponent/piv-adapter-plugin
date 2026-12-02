@@ -1,37 +1,42 @@
 [
-    {
-        "activityId": "piv-adapter-status",
-        "activityType": "bpmn:ServiceTask:start",
-        "processLinkType": "plugin",
-        "pluginDefinitionKey": "piv-adapter",
-        "pluginActionDefinitionKey": "piv-status",
-        "pluginConfigurationId": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
-        "actionProperties": {
-            "resultProcessVariable": "pivAdapterStatus"
-        }
-    },
-    {
-        "activityId": "piv-adapter-uitreksel-aanvraag",
-        "activityType": "bpmn:ServiceTask:start",
-        "processLinkType": "plugin",
-        "pluginDefinitionKey": "piv-adapter",
-        "pluginActionDefinitionKey": "piv-uittreksel-aanvraag",
-        "pluginConfigurationId": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
-        "actionProperties": {
-            "zaakId": "doc:/zaakId",
-            "datumAanvraag": "2026-12-01",
-            "aanvraaggegevens": [
-                {
-                    "burgerservicenummer": "doc:/bsn",
-                    "uittrekselcode": "1",
-                    "indicatieGratis": false
-                }
-            ],
-            "emailadres": "doc:/emailadres",
-            "telefoonnummerPrive": "doc:/telefoonnummerPrive",
-            "telefoonnummerWerk": "doc:/telefoonnummerWerk",
-            "telefoonnummerMobiel": "doc:/telefoonnummerMobiel",
-            "resultProcessVariable": "uittrekselAanvraagStatus"
-        }
+  {
+    "activityId": "piv-adapter-status",
+    "activityType": "bpmn:ServiceTask:start",
+    "processLinkType": "plugin",
+    "pluginDefinitionKey": "piv-adapter",
+    "pluginActionDefinitionKey": "piv-status",
+    "pluginConfigurationId": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
+    "actionProperties": {
+      "resultProcessVariable": "pivAdapterStatus"
     }
+  },
+  {
+    "activityId": "piv-adapter-uitreksel-aanvraag",
+    "activityType": "bpmn:ServiceTask:start",
+    "processLinkType": "plugin",
+    "pluginDefinitionKey": "piv-adapter",
+    "pluginActionDefinitionKey": "piv-uittreksel-aanvraag",
+    "pluginConfigurationId": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33",
+    "actionProperties": {
+      "zaakId": "doc:/zaakgegevens/zaakID",
+      "datumAanvraag": "doc:/zaakgegevens/datumAanvraag",
+      "aanvraaggegevens": [
+        {
+          "burgerservicenummer": "doc:/aanvraaggegevens/0/burgerservicenummer",
+          "uittrekselcode": "doc:/aanvraaggegevens/0/uittrekselcode",
+          "indicatieGratis": "doc:/aanvraaggegevens/0/indicatieGratis"
+        },
+        {
+          "burgerservicenummer": "doc:/aanvraaggegevens/1/burgerservicenummer",
+          "uittrekselcode": "doc:/aanvraaggegevens/1/uittrekselcode",
+          "indicatieGratis": "doc:/aanvraaggegevens/1/indicatieGratis"
+        }
+      ],
+      "emailadres": "doc:/contactgegevens/emailadres",
+      "telefoonnummerPrive": "doc:/contactgegevens/telefoonnummerPrive",
+      "telefoonnummerWerk": "doc:/contactgegevens/telefoonnummerWerk",
+      "telefoonnummerMobiel": "doc:/contactgegevens/telefoonnummerMobiel",
+      "resultProcessVariable": "uittrekselAanvraagStatus"
+    }
+  }
 ]

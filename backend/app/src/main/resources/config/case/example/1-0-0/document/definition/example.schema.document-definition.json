@@ -12,6 +12,18 @@
       "type": "string",
       "description": "zaak Id"
     },
+    "datumAanvraag": {
+      "type": "string",
+      "description": "Datum aanvraag"
+    },
+    "uittrekselcode": {
+      "type": "string",
+      "description": "uittreksel code"
+    },
+    "indicatieGratis": {
+      "type": "boolean",
+      "description": "Indicatie gratis"
+    },
     "emailadres": {
       "type": "string",
       "description": "email adres"

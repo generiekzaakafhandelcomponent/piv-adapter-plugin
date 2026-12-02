@@ -42,7 +42,6 @@ import java.nio.charset.StandardCharsets
 import java.time.Instant
 import java.time.LocalDate
 
-
 private data class TokenResponse(
     @JsonProperty("token_type") val tokenType: String,
     @JsonProperty("expires_in") val expiresIn: Long,
@@ -52,6 +51,17 @@ private data class TokenResponse(
 private data class CachedToken(
     val accessToken: String,
     val expiresAt: Instant,
+)
+
+/**
+ * One configured uittreksel line as bound from the action's stored configuration. Unlike the
+ * generated [UittrekselaanvraagGegeven] sent to PIV, [indicatieGratis] is kept as a String here so
+ * it can also hold a pv:/doc:/case: placeholder, resolved via [PivAdapterPlugin.resolveValuesFor].
+ */
+data class AanvraagGegevenConfig(
+    val burgerservicenummer: String,
+    val uittrekselcode: String,
+    val indicatieGratis: String? = null,
 )
 
 /**
@@ -121,7 +131,7 @@ open class PivAdapterPlugin(
         execution: DelegateExecution,
         @PluginActionProperty zaakId: String,
         @PluginActionProperty datumAanvraag: LocalDate,
-        @PluginActionProperty aanvraaggegevens: List<UittrekselaanvraagGegeven>,
+        @PluginActionProperty aanvraaggegevens: List<AanvraagGegevenConfig>,
         @PluginActionProperty emailadres: String,
         @PluginActionProperty telefoonnummerPrive: String,
         @PluginActionProperty telefoonnummerWerk: String?,
@@ -141,9 +151,10 @@ open class PivAdapterPlugin(
                     TELEFOONNUMMER_MOBIEL to telefoonnummerMobiel,
                 ) +
                     aanvraaggegevens.flatMapIndexed { index, gegeven ->
-                        listOf(
+                        listOfNotNull(
                             aanvraagGegevenKey(index, BURGERSERVICENUMMER) to gegeven.burgerservicenummer,
                             aanvraagGegevenKey(index, UITTREKSELCODE) to gegeven.uittrekselcode,
+                            gegeven.indicatieGratis?.let { aanvraagGegevenKey(index, INDICATIE_GRATIS) to it },
                         )
                     },
             ).also {
@@ -152,9 +163,10 @@ open class PivAdapterPlugin(
 
         val resolvedAanvraaggegevens =
             aanvraaggegevens.mapIndexed { index, gegeven ->
-                gegeven.copy(
+                UittrekselaanvraagGegeven(
                     burgerservicenummer = resolvedValues[aanvraagGegevenKey(index, BURGERSERVICENUMMER)] as String,
                     uittrekselcode = resolvedValues[aanvraagGegevenKey(index, UITTREKSELCODE)] as String,
+                    indicatieGratis = resolvedValues[aanvraagGegevenKey(index, INDICATIE_GRATIS)].asBoolean(),
                 )
             }
 
@@ -289,13 +301,25 @@ open class PivAdapterPlugin(
         return tokenResponse.accessToken
     }
 
+    /**
+     * Converts a resolved indicatieGratis value to a Boolean. The resolver may hand back a native
+     * Boolean (e.g. from a document's boolean field) or a String (e.g. a process variable, or the
+     * literal "true"/"false" configured directly on the action).
+     */
+    private fun Any?.asBoolean(): Boolean? =
+        when (this) {
+            is Boolean -> this
+            is String -> this.toBooleanStrictOrNull()
+            else -> null
+        }
+
     private fun isResolvableValue(value: String): Boolean =
         value.isNotBlank() &&
             (
                 value.startsWith("case:") ||
                     value.startsWith("doc:") ||
                     value.startsWith("pv:")
-                )
+            )
 
     fun resolveValuesFor(
         execution: DelegateExecution,
@@ -342,11 +366,10 @@ open class PivAdapterPlugin(
         private const val AANVRAAGGEGEVENS = "aanvraaggegevens"
         private const val BURGERSERVICENUMMER = "burgerservicenummer"
         private const val UITTREKSELCODE = "uittrekselcode"
+        private const val INDICATIE_GRATIS = "indicatieGratis"
 
         private const val DEFAULT_STATUS_PROCESS_VARIABLE = "pivAdapterStatus"
         private const val DEFAULT_UITTREKSEL_AANVRAAG_PROCESS_VARIABLE = "uittrekselAanvraagStatus"
         private const val TOKEN_EXPIRY_BUFFER_SECONDS = 30L
-
     }
-
 }
