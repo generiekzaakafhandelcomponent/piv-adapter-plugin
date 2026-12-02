@@ -22,6 +22,11 @@ Renamed the plugin artifact from `piv-adapter-plugin` to `piv-adapter`.
 
 Ondersteuning voor Valtimo 13.48.0.
 
+## 1.0.1
+
+- Renamed the `EsbClient` class (and its Spring bean) to `PivAdapterEsbClient` to avoid a bean name/type
+  collision when this plugin is loaded alongside other ESB-based plugins in the same application context.
+
 ## 1.0.0
 
 First stable release.
