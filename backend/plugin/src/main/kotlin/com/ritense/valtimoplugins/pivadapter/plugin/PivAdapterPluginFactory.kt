@@ -31,8 +31,11 @@ class PivAdapterPluginFactory(
     private val pivAdapterEsbClient: PivAdapterEsbClient,
     private val valueResolverService: ValueResolverService,
     private val objectMapper: ObjectMapper,
-
-    ) : PluginFactory<PivAdapterPlugin>(pluginService) {
-    override fun create(): PivAdapterPlugin = PivAdapterPlugin(
-         pivAdapterEsbClient, valueResolverService, objectMapper)
+) : PluginFactory<PivAdapterPlugin>(pluginService) {
+    override fun create(): PivAdapterPlugin =
+        PivAdapterPlugin(
+            pivAdapterEsbClient,
+            valueResolverService,
+            objectMapper,
+        )
 }

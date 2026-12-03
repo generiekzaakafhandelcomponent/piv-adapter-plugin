@@ -18,8 +18,8 @@ package com.ritense.valtimoplugins.pivadapter.autoconfiguration
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.service.PluginService
-import com.ritense.valtimoplugins.pivadapter.plugin.PivAdapterPluginFactory
 import com.ritense.valtimoplugins.pivadapter.client.PivAdapterEsbClient
+import com.ritense.valtimoplugins.pivadapter.plugin.PivAdapterPluginFactory
 import com.ritense.valueresolver.ValueResolverService
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
@@ -34,14 +34,14 @@ class PivAdapterAutoConfiguration {
         pivAdapterEsbClient: PivAdapterEsbClient,
         valueResolverService: ValueResolverService,
         objectMapper: ObjectMapper,
-    ): PivAdapterPluginFactory = PivAdapterPluginFactory(
-        pluginService,
-        pivAdapterEsbClient,
-        valueResolverService,
-        objectMapper
-    )
+    ): PivAdapterPluginFactory =
+        PivAdapterPluginFactory(
+            pluginService,
+            pivAdapterEsbClient,
+            valueResolverService,
+            objectMapper,
+        )
 
     @Bean
     fun pivAdapterEsbClient() = PivAdapterEsbClient()
-
 }

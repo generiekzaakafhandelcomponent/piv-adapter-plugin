@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0">
   <bpmn:collaboration id="Collaboration_1">
-    <bpmn:participant id="with-building-block-id" name="With building block" processRef="with-building-block" />
+    <bpmn:participant id="with-building-block-id" name="Piv adapter with building block" processRef="piv-adapter-with-building-block" />
   </bpmn:collaboration>
-  <bpmn:process id="with-building-block" name="With building block" isExecutable="true">
+  <bpmn:process id="piv-adapter-with-building-block" name="PIV Adapter: with building block" isExecutable="true">
     <bpmn:startEvent id="start-event" name="Process started">
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
     </bpmn:startEvent>
