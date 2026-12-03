@@ -8,6 +8,15 @@ include(
 
 // Background info https://github.com/gradle/gradle/issues/1697
 pluginManagement {
+    // cn.lalaki.central has been delisted from the Gradle Plugin Portal's index (its
+    // plugin page 404s for every version), even though the plugin-marker POM and
+    // implementation artifact are still published and resolvable on Maven Central.
+    // Falling back to mavenCentral() lets Gradle resolve it from there instead.
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+
     val ideaExt: String by settings
     val springBootVersion: String by settings
     val springDependencyManagementVersion: String by settings
