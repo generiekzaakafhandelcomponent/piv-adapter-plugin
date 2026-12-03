@@ -1,11 +1,11 @@
 [
   {
-    "processDefinitionKey": "example-process",
+    "processDefinitionKey": "piv-adapter-test-process",
     "canInitializeDocument": true,
     "startableByUser": true
   },
   {
-    "processDefinitionKey": "with-building-block",
+    "processDefinitionKey": "piv-adapter-with-building-block",
     "canInitializeDocument": true,
     "startableByUser": true
   }
