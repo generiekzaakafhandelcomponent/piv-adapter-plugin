@@ -45,3 +45,19 @@ First stable release.
   only uittreksels.
 - Added an example of calling the plugin from inside a building block, including propagating case data in
   and status results back out, to the example application.
+
+## 1.1.0
+
+- Added `indicatieGratis` support to each `aanvraaggegevens` row of `piv-uittreksel-aanvraag`, including
+  placeholder (`pv:`/`doc:`/`case:`) resolution.
+
+## 1.1.1
+
+- Renamed the example case configuration (document definition, forms, process links, BPMN) to use the
+  `piv-adapter` naming consistently.
+
+## 1.1.2
+
+- Fixed publishing: the `cn.lalaki.central` Gradle plugin was delisted from the Gradle Plugin Portal's
+  index, breaking `./gradlew :backend:plugin:publishToCentralPortal`. `pluginManagement` now also falls
+  back to Maven Central, where the plugin is still resolvable.
