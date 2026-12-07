@@ -83,8 +83,8 @@ open class PivAdapterPlugin(
      * Base URL of the PIV Adapter API, including the servlet path of the specification,
      * for example https://piv.example.nl/esuite/pivadapter
      */
-    @PluginProperty(key = "baseUrl", secret = false, required = true)
-    internal lateinit var baseUrl: URI
+    @PluginProperty(key = "pivAdapterBaseUrl", secret = false, required = true)
+    internal lateinit var pivAdapterBaseUrl: URI
 
     @PluginProperty(key = "mTlsSslContextConfiguration", secret = false, required = true)
     private lateinit var mTlsSslContextConfiguration: MTlsSslContext
@@ -249,7 +249,7 @@ open class PivAdapterPlugin(
         pivAdapterEsbClient
             .createRestClient(
                 objectMapper = objectMapperWithNonAbsentInclusion(objectMapper),
-                baseUrl = baseUrl.toString(),
+                baseUrl = pivAdapterBaseUrl.toString(),
                 authenticationEnabled = authenticationEnabled.toBoolean(),
                 mTlsSslContext = mTlsSslContextConfiguration,
             ).mutate()

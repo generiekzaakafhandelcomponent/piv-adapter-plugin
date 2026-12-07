@@ -4,14 +4,14 @@
     "title": "PIV Adapter (Autodeployed)",
     "pluginDefinitionKey": "piv-adapter",
     "properties": {
-      "baseUrl": "${PIV_ADAPTER_BASE_URL}",
+      "pivAdapterBaseUrl": "${PIV_ADAPTER_BASE_URL}",
       "mTlsSslContextConfiguration": "63b44b21-9bd2-42f2-a11e-a4f68837e076",
       "authenticationEnabled": "true",
-      "tokenBaseUrl": "${TOKEN_BASE_URL}",
-      "tenantUuid": "${TENANT_UUID}",
-      "tokenClientId": "${TOKEN_CLIENT_ID}",
-      "tokenSecret": "${TOKEN_SECRET}",
-      "hipName": "${HIP_NAME}"
+      "tokenBaseUrl": "${HIP_TOKEN_BASE_URL}",
+      "tenantUuid": "${HIP_TENANT_UUID}",
+      "tokenClientId": "${PIV_TOKEN_CLIENT_ID}",
+      "tokenSecret": "${PIV_TOKEN_SECRET}",
+      "hipName": "${PIV_HIP_NAME}"
     }
   }
 ]
