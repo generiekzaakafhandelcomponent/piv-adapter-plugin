@@ -61,3 +61,14 @@ First stable release.
 - Fixed publishing: the `cn.lalaki.central` Gradle plugin was delisted from the Gradle Plugin Portal's
   index, breaking `./gradlew :backend:plugin:publishToCentralPortal`. `pluginManagement` now also falls
   back to Maven Central, where the plugin is still resolvable.
+
+## 1.1.3
+
+- Added a WireMock stub for the OAuth2 client-credentials token endpoint (`fetchAccessToken`), so the
+  example application can run end-to-end locally without a real Entra ID tenant.
+- Renamed the example app's `pivadapter` WireMock path and env var names (e.g. `TOKEN_BASE_URL` →
+  `HIP_TOKEN_BASE_URL`, `TENANT_UUID` → `HIP_TENANT_UUID`, `TOKEN_CLIENT_ID` → `PIV_TOKEN_CLIENT_ID`,
+  `TOKEN_SECRET` → `PIV_TOKEN_SECRET`, `HIP_NAME` → `PIV_HIP_NAME`) to `piv-adapter` consistently and to
+  disambiguate which service each configuration value belongs to.
+- **Breaking:** renamed the `baseUrl` plugin property to `pivAdapterBaseUrl`, to disambiguate it from
+  `tokenBaseUrl`. Existing plugin configurations must be updated to use the new property name.

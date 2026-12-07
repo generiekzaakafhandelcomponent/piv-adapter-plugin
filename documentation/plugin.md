@@ -53,7 +53,7 @@ import {
 
 | Property                      | Type                        | Required | Secret | Description                                                                                                    |
 |--------------------------------|------------------------------|----------|--------|------------------------------------------------------------------------------------------------------------------|
-| `baseUrl`                      | string (URL)                | Yes      | No     | Base URL of the PIV Adapter API, including its servlet path, e.g. `https://piv.example.nl/esuite/pivadapter`     |
+| `pivAdapterBaseUrl`            | string (URL)                | Yes      | No     | Base URL of the PIV Adapter API, including its servlet path, e.g. `https://piv.example.nl/esuite/pivadapter`     |
 | `mTlsSslContextConfiguration`   | mTLS SSLContext plugin      | Yes      | No     | The mTLS SSLContext plugin instance used to build a client-certificate-authenticated HTTP client                 |
 | `authenticationEnabled`        | string (`"true"`/`"false"`) | Yes      | No     | Whether to use the mTLS client certificate HTTP client (`true`, default) or a plain HTTP client (`false`)        |
 | `tokenBaseUrl`                 | string (URL)                | Yes      | No     | Base URL of the Entra ID tenant's token endpoint, e.g. `https://login.microsoftonline.com`                       |
