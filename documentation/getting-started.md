@@ -7,7 +7,7 @@ pair before building your own. Use this guide to turn your copy of the template 
 ## Prerequisites
 
 - Java 21
-- Node 20.x (see `.nvmrc`; run `nvm use 20`)
+- Node 22.x (see `.nvmrc`; run `nvm use 22`)
 - [Docker (Desktop)](https://www.docker.com/products/docker-desktop/) — required for the backend's test suite
   and the example app's dependencies (Postgres, Keycloak, a ZGW stack, a PIV WireMock stub, etc.)
 

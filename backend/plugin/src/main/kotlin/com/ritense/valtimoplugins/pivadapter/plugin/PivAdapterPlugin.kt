@@ -18,12 +18,12 @@ package com.ritense.valtimoplugins.pivadapter.plugin
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
 import com.ritense.plugin.annotation.PluginProperty
 import com.ritense.processlink.domain.ActivityTypeWithEventName.SERVICE_TASK_START
+import com.ritense.valtimo.contract.json.rebuildWith
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
 import com.ritense.valtimoplugins.pivadapter.client.PivAdapterEsbClient
 import com.ritense.valueresolver.ValueResolverService
@@ -36,6 +36,7 @@ import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType
 import org.springframework.web.client.RestClient
+import tools.jackson.databind.ObjectMapper
 import java.net.URI
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
@@ -243,7 +244,11 @@ open class PivAdapterPlugin(
     )
 
     private fun objectMapperWithNonAbsentInclusion(objectMapper: ObjectMapper): ObjectMapper =
-        objectMapper.copy().setDefaultPropertyInclusion(JsonInclude.Include.NON_ABSENT)
+        objectMapper.rebuildWith {
+            changeDefaultPropertyInclusion {
+                JsonInclude.Value.construct(JsonInclude.Include.NON_ABSENT, JsonInclude.Include.NON_ABSENT)
+            }
+        }
 
     private fun restClient(): RestClient =
         pivAdapterEsbClient

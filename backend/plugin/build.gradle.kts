@@ -50,7 +50,7 @@ dependencies {
     compileOnly("io.github.oshai:kotlin-logging-jvm:$kotlinLoggingVersion")
 
     // Jackson FasterXML
-    compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin")
+    compileOnly("tools.jackson.module:jackson-module-kotlin")
 
     // Apache HTTP Client
     implementation("org.apache.httpcomponents.core5:httpcore5")
@@ -75,7 +75,7 @@ dependencies {
     }
 
     testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
-    testImplementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+    testImplementation("tools.jackson.module:jackson-module-kotlin")
 }
 
 apply(from = "gradle/publishing.gradle")
@@ -93,7 +93,7 @@ openApiGenerate {
         mapOf(
             "library" to "jvm-spring-restclient",
             "serializationLibrary" to "jackson",
-            "useSpringBoot3" to "true",
+            "useSpringBoot4" to "true",
         )
 }
 
