@@ -64,6 +64,7 @@
     [margin]="true"
     [required]="true"
     [disabled]="obs.disabled"
+    (deleteRowEvent)="onUittrekselRowDeleted($event)"
   >
   </v-multi-input-form>
   <v-input
@@ -130,9 +131,19 @@
   <ng-container
     *ngIf="{
       disabled: disabled$ | async,
-      indicatieGratisItems: indicatieGratisItems$ | async
+      indicatieGratisItems: indicatieGratisItems$ | async,
+      indicatieGratisInputType: getIndicatieGratisInputType$(uuid, prefill) | async
     } as obs"
   >
+    <v-radio
+      name="indicatieGratisInputType"
+      [title]="'indicatieGratisInputType' | pluginTranslate: pluginId | async"
+      [radioValues]="indicatieGratisInputTypeOptions$ | async"
+      [defaultValue]="resolveIndicatieGratisInputType(prefill?.indicatieGratis)"
+      [disabled]="obs.disabled"
+      [smallMargin]="true"
+      (valueChange)="onIndicatieGratisInputTypeChange($event, uuid)"
+    ></v-radio>
     <v-form (valueChange)="changeFunction($event, uuid)">
       <v-input
         name="burgerservicenummer"
@@ -158,6 +169,7 @@
       >
       </v-input>
       <v-select
+        *ngIf="obs.indicatieGratisInputType === 'selection'"
         name="indicatieGratis"
         [items]="obs.indicatieGratisItems"
         [title]="'indicatieGratis' | pluginTranslate: pluginId | async"
@@ -168,6 +180,19 @@
         [widthInPx]="350"
       >
       </v-select>
+      <v-input
+        *ngIf="obs.indicatieGratisInputType === 'text'"
+        name="indicatieGratis"
+        [title]="'indicatieGratis' | pluginTranslate: pluginId | async"
+        [tooltip]="'indicatieGratisTooltip' | pluginTranslate: pluginId | async"
+        [smallMargin]="true"
+        [defaultValue]="prefill?.indicatieGratis"
+        [disabled]="obs.disabled"
+        [trim]="true"
+        [widthPx]="350"
+        placeholder="e.g. doc:/aanvraaggegevens/0/indicatieGratis"
+      >
+      </v-input>
     </v-form>
   </ng-container>
 </ng-template>

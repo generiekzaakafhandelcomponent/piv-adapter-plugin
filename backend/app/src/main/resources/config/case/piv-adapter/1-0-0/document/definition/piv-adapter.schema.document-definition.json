@@ -1,7 +1,7 @@
 {
-  "$id": "example.schema",
+  "$id": "piv-adapter.schema",
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Example",
+  "title": "Piv Adapter Document",
   "type": "object",
   "properties": {
     "bsn": {
@@ -11,6 +11,18 @@
     "zaakId": {
       "type": "string",
       "description": "zaak Id"
+    },
+    "datumAanvraag": {
+      "type": "string",
+      "description": "Datum aanvraag"
+    },
+    "uittrekselcode": {
+      "type": "string",
+      "description": "uittreksel code"
+    },
+    "indicatieGratis": {
+      "type": "boolean",
+      "description": "Indicatie gratis"
     },
     "emailadres": {
       "type": "string",

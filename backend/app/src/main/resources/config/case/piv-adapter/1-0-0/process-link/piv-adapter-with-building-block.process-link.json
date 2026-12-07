@@ -1,0 +1,82 @@
+[
+  {
+    "activityId": "start-event",
+    "activityType": "bpmn:StartEvent:start",
+    "processLinkType": "form",
+    "formDefinitionName": "start-form-piv-adapter"
+  },
+  {
+    "activityId": "piv-adapter-action",
+    "activityType": "bpmn:CallActivity:start",
+    "buildingBlockDefinitionKey": "piv-adapter",
+    "buildingBlockDefinitionVersionTag": "1.0.0",
+    "pluginConfigurationMappings": {
+      "piv-adapter": "4ac9a49f-4aeb-4f91-86d9-853fd95a1b33"
+    },
+    "inputMappings": [
+      {
+        "source": "doc:/bsn",
+        "target": "doc:/aanvraaggegevens/0/burgerservicenummer"
+      },
+      {
+        "source": "doc:/uittrekselcode",
+        "target": "doc:/aanvraaggegevens/0/uittrekselcode"
+      },
+      {
+        "source": "doc:/indicatieGratis",
+        "target": "doc:/aanvraaggegevens/0/indicatieGratis"
+      },
+      {
+        "source": "doc:/bsn",
+        "target": "doc:/aanvraaggegevens/1/burgerservicenummer"
+      },
+      {
+        "source": "doc:/uittrekselcode",
+        "target": "doc:/aanvraaggegevens/1/uittrekselcode"
+      },
+      {
+        "source": "doc:/indicatieGratis",
+        "target": "doc:/aanvraaggegevens/1/indicatieGratis"
+      },
+      {
+        "source": "doc:/zaakId",
+        "target": "doc:/zaakgegevens/zaakID"
+      },
+      {
+        "source": "doc:/datumAanvraag",
+        "target": "doc:/zaakgegevens/datumAanvraag"
+      },
+      {
+        "source": "doc:/emailadres",
+        "target": "doc:/contactgegevens/emailadres"
+      },
+      {
+        "source": "doc:/telefoonnummerPrive",
+        "target": "doc:/contactgegevens/telefoonnummerPrive"
+      },
+      {
+        "source": "doc:/telefoonnummerWerk",
+        "target": "doc:/contactgegevens/telefoonnummerWerk"
+      },
+      {
+        "source": "doc:/telefoonnummerMobiel",
+        "target": "doc:/contactgegevens/telefoonnummerMobiel"
+      }
+    ],
+    "outputMappings": [
+      {
+        "source": "doc:/piv-adapter-response/uittrekselAanvraagStatus",
+        "target": "doc:/uittrekselAanvraagStatus"
+      },
+      {
+        "source": "doc:/piv-adapter-response/pivAdapterVersion",
+        "target": "doc:/pivAdapterVersion"
+      },
+      {
+        "source": "doc:/piv-adapter-response/pivAdapterApplication",
+        "target": "doc:/pivAdapterApplication"
+      }
+    ],
+    "processLinkType": "building-block"
+  }
+]

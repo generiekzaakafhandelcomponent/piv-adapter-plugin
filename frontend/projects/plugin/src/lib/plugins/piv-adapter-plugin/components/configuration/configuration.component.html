@@ -35,11 +35,11 @@
   >
   </v-input>
   <v-input
-    name="baseUrl"
-    [title]="'baseUrl' | pluginTranslate: pluginId | async"
+    name="pivAdapterBaseUrl"
+    [title]="'pivAdapterBaseUrl' | pluginTranslate: pluginId | async"
     [margin]="true"
     [disabled]="obs.disabled"
-    [defaultValue]="obs.prefill?.baseUrl"
+    [defaultValue]="obs.prefill?.pivAdapterBaseUrl"
     [required]="true"
     [widthPx]="350"
     placeholder="https://piv.example.nl"

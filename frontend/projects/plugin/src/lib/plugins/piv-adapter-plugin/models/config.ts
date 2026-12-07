@@ -17,7 +17,7 @@
 import {FunctionConfigurationData, PluginConfigurationData} from "@valtimo/plugin";
 
 interface PivAdapterPluginConfig extends PluginConfigurationData {
-  baseUrl: string;
+  pivAdapterBaseUrl: string;
   authenticationEnabled: string;
   mTlsSslContextConfiguration: string;
   tokenBaseUrl: string;
@@ -28,12 +28,14 @@ interface PivAdapterPluginConfig extends PluginConfigurationData {
 }
 
 /**
- * A single uittreksel that is requested, as sent to the backend.
+ * A single uittreksel that is requested, as sent to the backend. indicatieGratis is a string
+ * because the backend resolves it like any other placeholder-capable field ("true"/"false" or a
+ * pv:/doc:/case: placeholder), rather than binding it directly as a boolean.
  */
 interface UittrekselaanvraagGegeven {
   burgerservicenummer: string;
   uittrekselcode: string;
-  indicatieGratis?: boolean;
+  indicatieGratis?: string;
 }
 
 /**
@@ -75,7 +77,14 @@ interface PivUittrekselAanvraagFormValue {
   resultProcessVariable?: string;
 }
 
+/**
+ * Which widget the "aangevraagde uittreksels" row form shows for indicatieGratis: a selection
+ * (Ja/Nee) or a free text field for a value expression such as doc:/aanvraaggegevens/0/indicatieGratis.
+ */
+type IndicatieGratisInputType = "selection" | "text";
+
 export {
+  IndicatieGratisInputType,
   PivAdapterPluginConfig,
   PivUittrekselAanvraagConfig,
   PivUittrekselAanvraagFormValue,

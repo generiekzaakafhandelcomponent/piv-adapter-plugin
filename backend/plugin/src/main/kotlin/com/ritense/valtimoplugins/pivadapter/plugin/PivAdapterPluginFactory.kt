@@ -18,7 +18,7 @@ package com.ritense.valtimoplugins.pivadapter.plugin
 
 import com.ritense.plugin.PluginFactory
 import com.ritense.plugin.service.PluginService
-import com.ritense.valtimoplugins.pivadapter.client.EsbClient
+import com.ritense.valtimoplugins.pivadapter.client.PivAdapterEsbClient
 import com.ritense.valueresolver.ValueResolverService
 import tools.jackson.databind.ObjectMapper
 
@@ -28,13 +28,13 @@ import tools.jackson.databind.ObjectMapper
  */
 class PivAdapterPluginFactory(
     pluginService: PluginService,
-    private val esbClient: EsbClient,
+    private val pivAdapterEsbClient: PivAdapterEsbClient,
     private val valueResolverService: ValueResolverService,
     private val objectMapper: ObjectMapper,
 ) : PluginFactory<PivAdapterPlugin>(pluginService) {
     override fun create(): PivAdapterPlugin =
         PivAdapterPlugin(
-            esbClient,
+            pivAdapterEsbClient,
             valueResolverService,
             objectMapper,
         )

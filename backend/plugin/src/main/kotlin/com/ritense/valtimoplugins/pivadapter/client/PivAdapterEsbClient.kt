@@ -1,7 +1,6 @@
 package com.ritense.valtimoplugins.pivadapter.client
 
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
-import com.ritense.valtimoplugins.pivadapter.client.HttpClientHelper
 import com.rotterdam.pivadapter.apis.StatusApi
 import com.rotterdam.pivadapter.apis.UittrekselApi
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -11,7 +10,7 @@ import org.springframework.web.client.RestClient
 import tools.jackson.databind.ObjectMapper
 import tools.jackson.databind.json.JsonMapper
 
-class EsbClient {
+class PivAdapterEsbClient {
     fun createRestClient(
         objectMapper: ObjectMapper,
         baseUrl: String,

@@ -25,7 +25,7 @@ import com.ritense.plugin.annotation.PluginProperty
 import com.ritense.processlink.domain.ActivityTypeWithEventName.SERVICE_TASK_START
 import com.ritense.valtimo.contract.json.rebuildWith
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
-import com.ritense.valtimoplugins.pivadapter.client.EsbClient
+import com.ritense.valtimoplugins.pivadapter.client.PivAdapterEsbClient
 import com.ritense.valueresolver.ValueResolverService
 import com.rotterdam.pivadapter.models.Contactgegevens
 import com.rotterdam.pivadapter.models.Uittrekselaanvraag
@@ -55,6 +55,17 @@ private data class CachedToken(
 )
 
 /**
+ * One configured uittreksel line as bound from the action's stored configuration. Unlike the
+ * generated [UittrekselaanvraagGegeven] sent to PIV, [indicatieGratis] is kept as a String here so
+ * it can also hold a pv:/doc:/case: placeholder, resolved via [PivAdapterPlugin.resolveValuesFor].
+ */
+data class AanvraagGegevenConfig(
+    val burgerservicenummer: String,
+    val uittrekselcode: String,
+    val indicatieGratis: String? = null,
+)
+
+/**
  * Plugin exposing the PIV Adapter API, which is used to send requests for uittreksels to PIV.
  * Note that the key in the @Plugin annotation must be unique, and
  * should be equal to the pluginId in the plugin's frontend configuration.
@@ -65,7 +76,7 @@ private data class CachedToken(
     description = "Stuurt verzoeken om uittreksels naar PIV.",
 )
 open class PivAdapterPlugin(
-    private val esbClient: EsbClient,
+    private val pivAdapterEsbClient: PivAdapterEsbClient,
     private val valueResolverService: ValueResolverService,
     private val objectMapper: ObjectMapper,
 ) {
@@ -73,8 +84,8 @@ open class PivAdapterPlugin(
      * Base URL of the PIV Adapter API, including the servlet path of the specification,
      * for example https://piv.example.nl/esuite/pivadapter
      */
-    @PluginProperty(key = "baseUrl", secret = false, required = true)
-    internal lateinit var baseUrl: URI
+    @PluginProperty(key = "pivAdapterBaseUrl", secret = false, required = true)
+    internal lateinit var pivAdapterBaseUrl: URI
 
     @PluginProperty(key = "mTlsSslContextConfiguration", secret = false, required = true)
     private lateinit var mTlsSslContextConfiguration: MTlsSslContext
@@ -121,7 +132,7 @@ open class PivAdapterPlugin(
         execution: DelegateExecution,
         @PluginActionProperty zaakId: String,
         @PluginActionProperty datumAanvraag: LocalDate,
-        @PluginActionProperty aanvraaggegevens: List<UittrekselaanvraagGegeven>,
+        @PluginActionProperty aanvraaggegevens: List<AanvraagGegevenConfig>,
         @PluginActionProperty emailadres: String,
         @PluginActionProperty telefoonnummerPrive: String,
         @PluginActionProperty telefoonnummerWerk: String?,
@@ -141,9 +152,10 @@ open class PivAdapterPlugin(
                     TELEFOONNUMMER_MOBIEL to telefoonnummerMobiel,
                 ) +
                     aanvraaggegevens.flatMapIndexed { index, gegeven ->
-                        listOf(
+                        listOfNotNull(
                             aanvraagGegevenKey(index, BURGERSERVICENUMMER) to gegeven.burgerservicenummer,
                             aanvraagGegevenKey(index, UITTREKSELCODE) to gegeven.uittrekselcode,
+                            gegeven.indicatieGratis?.let { aanvraagGegevenKey(index, INDICATIE_GRATIS) to it },
                         )
                     },
             ).also {
@@ -152,9 +164,10 @@ open class PivAdapterPlugin(
 
         val resolvedAanvraaggegevens =
             aanvraaggegevens.mapIndexed { index, gegeven ->
-                gegeven.copy(
+                UittrekselaanvraagGegeven(
                     burgerservicenummer = resolvedValues[aanvraagGegevenKey(index, BURGERSERVICENUMMER)] as String,
                     uittrekselcode = resolvedValues[aanvraagGegevenKey(index, UITTREKSELCODE)] as String,
+                    indicatieGratis = resolvedValues[aanvraagGegevenKey(index, INDICATIE_GRATIS)].asBoolean(),
                 )
             }
 
@@ -170,7 +183,7 @@ open class PivAdapterPlugin(
                         resolvedValues[TELEFOONNUMMER_MOBIEL] as String?,
                     ),
             )
-        val response = esbClient.uittrekselAanvraag(restClient()).uittrekselAanvraagWithHttpInfo(aanvraag)
+        val response = pivAdapterEsbClient.uittrekselAanvraag(restClient()).uittrekselAanvraagWithHttpInfo(aanvraag)
         logger.debug { "uittrekselAanvraag: Response code: " + response.statusCode }
 
         execution.setVariable(
@@ -198,7 +211,7 @@ open class PivAdapterPlugin(
         execution: DelegateExecution,
         @PluginActionProperty resultProcessVariable: String?,
     ) {
-        val status = esbClient.status(restClient()).status()
+        val status = pivAdapterEsbClient.status(restClient()).status()
         logger.debug { "PIV Adapter status: application ${status.application}, version ${status.version}" }
 
         execution.setVariable(
@@ -238,10 +251,10 @@ open class PivAdapterPlugin(
         }
 
     private fun restClient(): RestClient =
-        esbClient
+        pivAdapterEsbClient
             .createRestClient(
                 objectMapper = objectMapperWithNonAbsentInclusion(objectMapper),
-                baseUrl = baseUrl.toString(),
+                baseUrl = pivAdapterBaseUrl.toString(),
                 authenticationEnabled = authenticationEnabled.toBoolean(),
                 mTlsSslContext = mTlsSslContextConfiguration,
             ).mutate()
@@ -271,7 +284,7 @@ open class PivAdapterPlugin(
             ).joinToString("&") { (key, value) -> "$key=${URLEncoder.encode(value, StandardCharsets.UTF_8)}" }
 
         val tokenRestClient =
-            esbClient.createRestClient(
+            pivAdapterEsbClient.createRestClient(
                 objectMapper = objectMapper,
                 baseUrl = tokenBaseUrl.toString(),
                 authenticationEnabled = false,
@@ -292,6 +305,18 @@ open class PivAdapterPlugin(
         cachedToken = CachedToken(tokenResponse.accessToken, expiresAt)
         return tokenResponse.accessToken
     }
+
+    /**
+     * Converts a resolved indicatieGratis value to a Boolean. The resolver may hand back a native
+     * Boolean (e.g. from a document's boolean field) or a String (e.g. a process variable, or the
+     * literal "true"/"false" configured directly on the action).
+     */
+    private fun Any?.asBoolean(): Boolean? =
+        when (this) {
+            is Boolean -> this
+            is String -> this.toBooleanStrictOrNull()
+            else -> null
+        }
 
     private fun isResolvableValue(value: String): Boolean =
         value.isNotBlank() &&
@@ -346,6 +371,7 @@ open class PivAdapterPlugin(
         private const val AANVRAAGGEGEVENS = "aanvraaggegevens"
         private const val BURGERSERVICENUMMER = "burgerservicenummer"
         private const val UITTREKSELCODE = "uittrekselcode"
+        private const val INDICATIE_GRATIS = "indicatieGratis"
 
         private const val DEFAULT_STATUS_PROCESS_VARIABLE = "pivAdapterStatus"
         private const val DEFAULT_UITTREKSEL_AANVRAAG_PROCESS_VARIABLE = "uittrekselAanvraagStatus"

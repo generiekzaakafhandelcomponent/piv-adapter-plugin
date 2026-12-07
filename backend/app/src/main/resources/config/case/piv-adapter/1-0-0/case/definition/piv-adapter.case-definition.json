@@ -1,6 +1,6 @@
 {
-    "key": "example",
-    "name": "Example",
+    "key": "piv-adapter",
+    "name": "PIV Adapter test",
     "versionTag": "1.0.0",
     "final": false,
     "canHaveAssignee": true,

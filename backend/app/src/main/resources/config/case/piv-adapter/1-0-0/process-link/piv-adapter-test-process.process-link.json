@@ -3,7 +3,7 @@
         "activityId": "start-event",
         "activityType": "bpmn:StartEvent:start",
         "processLinkType": "form",
-        "formDefinitionName": "start-form-example"
+        "formDefinitionName": "start-form-piv-adapter"
     },
     {
         "activityId": "piv-status-action",
@@ -30,7 +30,7 @@
                 {
                     "burgerservicenummer": "doc:/bsn",
                     "uittrekselcode": "1",
-                    "indicatieGratis": false
+                    "indicatieGratis": "false"
                 }
             ],
             "emailadres": "doc:/emailadres",

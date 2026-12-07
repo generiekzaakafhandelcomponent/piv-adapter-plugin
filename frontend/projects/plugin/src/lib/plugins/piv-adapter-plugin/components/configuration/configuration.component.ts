@@ -89,7 +89,7 @@ export class ConfigurationComponent implements PluginConfigurationComponent, OnI
     const valid = !!(
       formValue.configurationTitle &&
       formValue.mTlsSslContextConfiguration &&
-      formValue.baseUrl &&
+      formValue.pivAdapterBaseUrl &&
       formValue.tokenBaseUrl &&
       formValue.tenantUuid &&
       formValue.tokenClientId &&

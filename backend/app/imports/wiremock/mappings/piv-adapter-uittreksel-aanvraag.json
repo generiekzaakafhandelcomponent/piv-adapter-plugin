@@ -2,7 +2,7 @@
   "name": "PIV Adapter - POST /v1/uittrekselAanvraag",
   "request": {
     "method": "POST",
-    "urlPath": "/pivadapter/v1/uittrekselAanvraag"
+    "urlPath": "/piv-adapter/v1/uittrekselAanvraag"
   },
   "response": {
     "status": 204

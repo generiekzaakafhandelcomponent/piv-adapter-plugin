@@ -4,49 +4,80 @@
   "title": "Uitreksel aanvragen met PIV Adapter",
   "type": "object",
   "properties": {
-    "title": {
-      "type": "string",
-      "description": "Title of the document"
+    "zaakgegevens": {
+      "type": "object",
+      "description": "Zaakgegevens",
+      "properties": {
+        "zaakID": {
+          "type": "string",
+          "description": "Zaak ID"
+        },
+        "datumAanvraag": {
+          "type": "string",
+          "description": "Datum aanvraag"
+        }
+      }
     },
-    "description": {
-      "type": "string",
-      "description": "Description of the document"
+    "piv-adapter-response": {
+      "type": "object",
+      "description": "Response van de PIV Adapter API",
+      "properties": {
+        "pivAdapterVersion": {
+          "type": "string",
+          "description": "Version reported by the PIV Adapter status endpoint"
+        },
+        "pivAdapterApplication": {
+          "type": "string",
+          "description": "Application reported by the PIV Adapter status endpoint"
+        },
+        "uittrekselAanvraagStatus": {
+          "type": "integer",
+          "description": "HTTP status code of the uittreksel aanvraag response"
+        }
+      }
     },
-    "fileName": {
-      "type": "string",
-      "description": "Name of the document"
+    "aanvraaggegevens": {
+      "type": "array",
+      "description": "Aanvraaggegevens voor de uittreksel aanvraag",
+      "items": {
+        "type": "object",
+        "properties": {
+          "burgerservicenummer": {
+            "type": "string",
+            "description": "Burgerservicenummer"
+          },
+          "uittrekselcode": {
+            "type": "string",
+            "description": "Uittrekselcode"
+          },
+          "indicatieGratis": {
+            "type": "boolean",
+            "description": "Indicatie gratis"
+          }
+        }
+      }
     },
-    "confidentialityLevel": {
-      "type": "string",
-      "description": "Confidentiality Level document"
-    },
-    "status": {
-      "type": "string",
-      "description": "Status document"
-    },
-    "language": {
-      "type": "string",
-      "description": "Language document"
-    },
-    "temporaryDocumentId": {
-      "type": "string",
-      "description": "Id of temporary stored document"
-    },
-    "localDocumentLocation": {
-      "type": "string",
-      "description": "Id of temporary stored document"
-    },
-    "informationObjectTypeUrl": {
-      "type": "string",
-      "description": "Information object type url"
-    },
-    "pivAdapterVersion": {
-      "type": "string",
-      "description": "Version reported by the PIV Adapter status endpoint"
-    },
-    "uittrekselAanvraagStatus": {
-      "type": "integer",
-      "description": "HTTP status code of the uittreksel aanvraag response"
+    "contactgegevens": {
+      "type": "object",
+      "description": "Contactgegevens",
+      "properties": {
+        "emailadres": {
+          "type": "string",
+          "description": "Emailadres"
+        },
+        "telefoonnummerPrive": {
+          "type": "string",
+          "description": "Telefoonnummer prive"
+        },
+        "telefoonnummerWerk": {
+          "type": "string",
+          "description": "Telefoonnummer werk"
+        },
+        "telefoonnummerMobiel": {
+          "type": "string",
+          "description": "Telefoonnummer mobiel"
+        }
+      }
     }
   }
 }

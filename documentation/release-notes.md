@@ -27,6 +27,11 @@ Renamed the plugin artifact from `piv-adapter-plugin` to `piv-adapter`.
 
 Ondersteuning voor Valtimo 13.48.0.
 
+## 1.0.1
+
+- Renamed the `EsbClient` class (and its Spring bean) to `PivAdapterEsbClient` to avoid a bean name/type
+  collision when this plugin is loaded alongside other ESB-based plugins in the same application context.
+
 ## 1.0.0
 
 First stable release.
@@ -45,3 +50,30 @@ First stable release.
   only uittreksels.
 - Added an example of calling the plugin from inside a building block, including propagating case data in
   and status results back out, to the example application.
+
+## 1.1.0
+
+- Added `indicatieGratis` support to each `aanvraaggegevens` row of `piv-uittreksel-aanvraag`, including
+  placeholder (`pv:`/`doc:`/`case:`) resolution.
+
+## 1.1.1
+
+- Renamed the example case configuration (document definition, forms, process links, BPMN) to use the
+  `piv-adapter` naming consistently.
+
+## 1.1.2
+
+- Fixed publishing: the `cn.lalaki.central` Gradle plugin was delisted from the Gradle Plugin Portal's
+  index, breaking `./gradlew :backend:plugin:publishToCentralPortal`. `pluginManagement` now also falls
+  back to Maven Central, where the plugin is still resolvable.
+
+## 1.1.3
+
+- Added a WireMock stub for the OAuth2 client-credentials token endpoint (`fetchAccessToken`), so the
+  example application can run end-to-end locally without a real Entra ID tenant.
+- Renamed the example app's `pivadapter` WireMock path and env var names (e.g. `TOKEN_BASE_URL` →
+  `HIP_TOKEN_BASE_URL`, `TENANT_UUID` → `HIP_TENANT_UUID`, `TOKEN_CLIENT_ID` → `PIV_TOKEN_CLIENT_ID`,
+  `TOKEN_SECRET` → `PIV_TOKEN_SECRET`, `HIP_NAME` → `PIV_HIP_NAME`) to `piv-adapter` consistently and to
+  disambiguate which service each configuration value belongs to.
+- **Breaking:** renamed the `baseUrl` plugin property to `pivAdapterBaseUrl`, to disambiguate it from
+  `tokenBaseUrl`. Existing plugin configurations must be updated to use the new property name.
