@@ -72,3 +72,8 @@ First stable release.
   disambiguate which service each configuration value belongs to.
 - **Breaking:** renamed the `baseUrl` plugin property to `pivAdapterBaseUrl`, to disambiguate it from
   `tokenBaseUrl`. Existing plugin configurations must be updated to use the new property name.
+
+## 1.2.0
+
+- `mTlsSslContextConfiguration` is no longer a required plugin property; it is only needed when
+  `authenticationEnabled` is `"true"`.

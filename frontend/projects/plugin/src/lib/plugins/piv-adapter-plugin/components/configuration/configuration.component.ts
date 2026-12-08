@@ -88,7 +88,7 @@ export class ConfigurationComponent implements PluginConfigurationComponent, OnI
   private handleValid(formValue: PivAdapterPluginConfig): void {
     const valid = !!(
       formValue.configurationTitle &&
-      formValue.mTlsSslContextConfiguration &&
+      (formValue.authenticationEnabled !== "true" || formValue.mTlsSslContextConfiguration) &&
       formValue.pivAdapterBaseUrl &&
       formValue.tokenBaseUrl &&
       formValue.tenantUuid &&

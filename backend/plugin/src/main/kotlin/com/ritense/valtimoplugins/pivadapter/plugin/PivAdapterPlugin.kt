@@ -23,6 +23,8 @@ import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
 import com.ritense.plugin.annotation.PluginProperty
+import com.ritense.plugin.domain.PluginConfigurationId
+import com.ritense.plugin.service.PluginService
 import com.ritense.processlink.domain.ActivityTypeWithEventName.SERVICE_TASK_START
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
 import com.ritense.valtimoplugins.pivadapter.client.PivAdapterEsbClient
@@ -41,6 +43,7 @@ import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.time.Instant
 import java.time.LocalDate
+import java.util.UUID
 
 private data class TokenResponse(
     @JsonProperty("token_type") val tokenType: String,
@@ -78,6 +81,7 @@ open class PivAdapterPlugin(
     private val pivAdapterEsbClient: PivAdapterEsbClient,
     private val valueResolverService: ValueResolverService,
     private val objectMapper: ObjectMapper,
+    private val pluginService: PluginService,
 ) {
     /**
      * Base URL of the PIV Adapter API, including the servlet path of the specification,
@@ -86,8 +90,15 @@ open class PivAdapterPlugin(
     @PluginProperty(key = "pivAdapterBaseUrl", secret = false, required = true)
     internal lateinit var pivAdapterBaseUrl: URI
 
-    @PluginProperty(key = "mTlsSslContextConfiguration", secret = false, required = true)
-    private lateinit var mTlsSslContextConfiguration: MTlsSslContext
+    /**
+     * ID of the mTLS SSLContext plugin instance used to build a client-certificate-authenticated
+     * HTTP client. Only required when [authenticationEnabled] is `"true"`. Kept as the raw
+     * configuration ID (rather than typing this field as [MTlsSslContext] directly) because the
+     * plugin framework's property validation unconditionally parses a `@PluginCategory`-typed
+     * property's value as a UUID, even when `required = false`, which breaks an empty/absent value.
+     */
+    @PluginProperty(key = "mTlsSslContextConfiguration", secret = false, required = false)
+    private var mTlsSslContextConfiguration: String? = null
 
     @PluginProperty(key = "authenticationEnabled", secret = false, required = true)
     internal var authenticationEnabled: String = "true"
@@ -251,10 +262,25 @@ open class PivAdapterPlugin(
                 objectMapper = objectMapperWithNonAbsentInclusion(objectMapper),
                 baseUrl = pivAdapterBaseUrl.toString(),
                 authenticationEnabled = authenticationEnabled.toBoolean(),
-                mTlsSslContext = mTlsSslContextConfiguration,
+                mTlsSslContext = resolveMTlsSslContext(),
             ).mutate()
             .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer ${fetchAccessToken()}")
             .build()
+
+    /**
+     * Resolves the configured mTLS SSLContext plugin instance, if any. Only looked up when mTLS is
+     * actually enabled, since the property is optional and may not be configured otherwise.
+     */
+    private fun resolveMTlsSslContext(): MTlsSslContext? {
+        if (!authenticationEnabled.toBoolean()) {
+            return null
+        }
+        val configurationId =
+            mTlsSslContextConfiguration?.takeIf { it.isNotBlank() }
+                ?: error("mTlsSslContextConfiguration is required when authenticationEnabled is \"true\"")
+        return pluginService.createInstance(PluginConfigurationId.existingId(UUID.fromString(configurationId)))
+            as MTlsSslContext
+    }
 
     /**
      * Fetches an access token for the Rotterdam API using the OAuth2 client-credentials grant
