@@ -37,5 +37,6 @@ class PivAdapterPluginFactory(
             pivAdapterEsbClient,
             valueResolverService,
             objectMapper,
+            pluginService,
         )
 }
