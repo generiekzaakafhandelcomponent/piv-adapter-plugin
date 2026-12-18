@@ -16,11 +16,11 @@
 
 package com.ritense.valtimoplugins.pivadapter.plugin
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.PluginFactory
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimoplugins.pivadapter.client.PivAdapterEsbClient
 import com.ritense.valueresolver.ValueResolverService
+import tools.jackson.databind.ObjectMapper
 
 /**
  * Factory class to create instances of the PivAdapterPlugin.
